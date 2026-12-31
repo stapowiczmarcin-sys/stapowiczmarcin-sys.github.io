@@ -79,15 +79,18 @@ h2 { font-size: clamp(27px, 2.55vw, 36px); letter-spacing: -.045em; line-height:
 .copy p { font-size: 17px; line-height: 1.53; color: var(--secondary); text-wrap: pretty; overflow-wrap: anywhere }
 .copy .wiring { margin-top: 13px; font-weight: 550; color: var(--ink) }
 .copy .hint { margin-top: 12px; font-size: 15px }
-.film, .upcoming {
+.lesson-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px }
+.film, .upcoming, .jump, .pack a {
   display: inline-flex; gap: 10px; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 700; line-height: 1.35;
-  border-radius: 11px; padding: 13px 17px; margin-top: 23px;
+  font-size: 15px; font-weight: 730; line-height: 1.35;
+  border-radius: 11px; padding: 13px 16px;
 }
+.jump, .pack a { background: var(--lime); color: var(--ink) }
+.jump:hover, .pack a:hover, .ino:hover { background: #afe551 }
+.jump svg { stroke-width: 2.2 }
 .film { color: #fff; background: var(--ink) }
 .film:hover { background: #234667 }
 .film svg:first-child { width: 26px }
-.film svg:last-child { width: 17px; height: 17px }
 time { color: #d3deea; font: 600 14px var(--mono); padding-left: 11px; border-left: 1px solid #6c849d }
 .upcoming { background: #f2eafb; color: #593680 }
 figure { display: flex; flex-direction: column; min-width: 0; background: #f5f8fc; border: 1px solid #dfe7ef; border-radius: 14px; padding: 12px 20px 19px }
@@ -106,6 +109,62 @@ body:has(dialog[open]) { overflow: hidden }
 .modal-head { position: sticky; top: 0; background: #fff; padding: 8px 20px; border-bottom: 1px solid var(--line); margin: 0 }
 .pan { overflow: auto; padding: 12px; overscroll-behavior: contain }
 .pan img { min-width: 610px; margin-inline: auto }
+.program {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start;
+  border-top: 1px solid var(--line); padding-top: 30px; scroll-margin-top: 12px;
+}
+.program:focus { outline: none }
+.program h3, .pack h3 { margin: 0; font-size: 26px; letter-spacing: -.04em; line-height: 1.16 }
+.guide ol { list-style: none; counter-reset: step; padding: 0; margin: 0 }
+.guide li { counter-increment: step; position: relative; margin-top: 19px; padding-left: 40px; overflow-wrap: anywhere }
+.guide li::before {
+  content: counter(step); position: absolute; top: -1px; left: 0; width: 28px; height: 28px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--lime); font: bold 15px var(--mono);
+}
+.guide li strong, .outcome h4 { font-size: 17px; letter-spacing: -.02em }
+.guide li strong a { text-decoration: underline; text-underline-offset: 3px; color: #12569d }
+.guide p, .outcome p, .pack p { margin-top: 5px; font-size: 15px; line-height: 1.5; color: var(--secondary) }
+.guide .libraries { color: var(--ink); font-weight: 620; margin-top: 8px }
+summary { color: #115b79; font-size: 15px; font-weight: 680; cursor: pointer; padding: 6px 0 }
+summary:hover { text-decoration: underline }
+.index-url { display: block; padding: 10px; border-radius: 8px; margin-top: 10px; background: var(--paper); user-select: all; font: 14px/1.5 var(--mono) }
+.copy-url { display: inline-flex; vertical-align: middle; margin-right: 10px }
+.feedback { font-size: 14px; font-weight: 650 }
+.workspace { min-width: 0 }
+.source { color: #f5f8fc; border-radius: 14px; overflow: hidden; background: #102235 }
+.source-head, .file-label, .actions, .copy-code, .ino, .outcome h4 { display: flex; align-items: center; gap: 9px }
+.source-head { flex-wrap: wrap; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #3c5165; background: #172f46 }
+.file-label { font: 600 15px var(--mono) }
+.file-label svg { color: var(--lime) }
+.actions { flex-wrap: wrap }
+.copy-code, .ino { border-radius: 8px; min-height: 40px; font-size: 14px; font-weight: 700; padding: 8px 11px; gap: 6px; justify-content: center }
+.copy-code { border: 1px solid #8299ae }
+.copy-code:hover { background: #31485d; text-decoration: none }
+.copy-code:disabled { opacity: .6; cursor: wait }
+.ino { background: var(--lime); color: var(--ink) }
+.source .feedback:not(:empty), .load-error { padding: 9px 16px; background: #24425c; color: #fff }
+pre { max-height: 405px; overflow: auto; margin: 0; padding: 18px; tab-size: 2; scrollbar-color: #607995 #162a3e }
+pre:has([aria-busy]) { min-height: 290px }
+pre, pre code { font: 14px/1.58 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+pre:focus-visible { outline-offset: -3px }
+pre .comment { color: #a4bbce }
+pre .literal { color: #ffd893 }
+pre .keyword { color: #95d1ff }
+pre .value { color: #c9f478 }
+.outcome { margin-top: 19px }
+.outcome h4 { margin: 0 }
+.outcome h4 svg { color: #167052; width: 21px; height: 21px }
+.outcome .fix { color: var(--ink) }
+.pack {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  margin-top: 20px; border-radius: 16px; gap: 14px; padding: 24px 32px; background: var(--ink); color: #fff;
+}
+.pack h3 { font-size: 22px }
+.pack p { color: #dce6ef }
+.pack div { flex: 1 1 460px }
+@supports not (grid-template-columns: subgrid) {
+  .program { grid-template-columns: inherit; gap: inherit }
+}
 @media (max-width: 1060px) {
   .shell { width: calc(100% - 44px) }
   .name { padding: 10px 6%; gap: 7px }
@@ -113,10 +172,15 @@ body:has(dialog[open]) { overflow: hidden }
   .copy p { font-size: 16px }
   figure { padding: 10px 12px 14px }
   figcaption { gap: 11px }
-  .film { padding: 12px; gap: 8px }
+  .lesson-actions > * { padding: 12px; gap: 8px }
 }
 @media (max-width: 930px) {
   article { grid-template-columns: 1fr }
+  .program { row-gap: 22px }
+  .workspace { display: contents }
+  .source { grid-row: 1 }
+  .outcome { margin-top: 0 }
+  pre { max-height: 290px }
   .diagram img { max-width: 650px; margin: auto }
   .name { font-size: 15px; position: relative; justify-content: center }
   .name b { display: none }
@@ -141,7 +205,16 @@ body:has(dialog[open]) { overflow: hidden }
   .name [data-mini]::before { content: attr(data-mini); font-size: clamp(11px, 2.9vw, 15px) }
   article { margin-top: 18px; padding: 18px; gap: 18px; border-radius: 15px }
   h2 { margin: 8px 0 10px }
-  .film, .upcoming { margin-top: 16px; font-size: 15px }
+  .lesson-actions { margin-top: 16px }
+  .program { padding-top: 20px; margin-top: 10px }
+  .program h3 { font-size: 23px }
+  .pack { padding: 20px }
+  .source-head { padding: 14px }
+  .guide li { padding-left: 34px }
+  .guide li::before { width: 25px; height: 25px }
+  .guide li strong { font-size: 16px }
+  pre, pre code { font-size: 13px }
+  pre { padding: 14px }
   .copy p { line-height: 1.47 }
   .copy .wiring, .copy .hint { margin-top: 10px }
   .placement { margin-top: 14px }
@@ -151,7 +224,15 @@ body:has(dialog[open]) { overflow: hidden }
   aside { padding: 14px 4px 24px; font-size: 13px }
 }
 @media (max-width: 550px) {
-  .film { width: 100% }
+  .lesson-actions { gap: 7px }
+  .lesson-actions > * { flex: 1 1 auto; gap: 6px; padding-inline: 8px; font-size: 14px }
+  .film svg:first-child { width: 21px }
+  .film time { font-size: 13px; padding-left: 7px }
+  .source { margin-inline: -10px }
+  .source-head { padding: 12px }
+  .actions { width: 100%; gap: 7px }
+  .actions > * { flex: 1 1 auto; padding: 9px 5px; gap: 5px; font-size: 13px }
+  .pack a { width: 100% }
   figure { margin: 0 -12px -12px; padding: 2px 6px 9px; border-radius: 10px }
   figcaption { padding: 0 5px; gap: 8px; margin-bottom: 3px; font-size: 15px }
   figcaption span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -160,8 +241,7 @@ body:has(dialog[open]) { overflow: hidden }
   .modal-head { font-size: 15px; padding: 6px 12px }
 }
 @media (max-width: 380px) {
-  .film svg:last-child { display: none }
-  .film { font-size: 14px; padding: 12px 7px }
+  .film time { display: none }
   #lessons { gap: 5px }
   .name, .name [data-mini]::before { font-size: 10.5px }
   article { padding: 15px }
@@ -172,7 +252,13 @@ body:has(dialog[open]) { overflow: hidden }
   #lessons a:not([aria-current]):hover { transform: none }
 }
 @media print {
-  header, #lessons, button, .save, .film, dialog, .upcoming { display: none }
+  header, #lessons, button, .save, .lesson-actions, dialog, .pack, .actions { display: none }
+  .program { display: block }
+  .source { margin: 16px 0; background: white; color: black }
+  .source-head { background: white }
+  pre { max-height: none; white-space: pre-wrap }
+  pre code { white-space: pre-wrap }
+  pre code span { color: black !important }
   .shell { width: 100% }
   article { grid-template-columns: 1fr 1.2fr; break-inside: avoid; padding: 12px; margin-top: 12px; gap: 12px }
   .copy p, .copy .hint { font-size: 12px }

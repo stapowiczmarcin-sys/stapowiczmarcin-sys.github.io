@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102235">
   <title>Podstawy ESP32 · Marcin Stapowicz</title>
-  <meta name="description" content="Pierwsze układy na ESP32. Dioda LED, przycisk, potencjometr, wyświetlacz OLED i buzzer piezo. Krótkie filmy i schematy połączeń do pobrania.">
+  <meta name="description" content="Pierwsze układy na ESP32. Dioda LED, przycisk, potencjometr, wyświetlacz OLED i buzzer piezo. Gotowe programy Arduino, instrukcje wgrywania, schematy połączeń i filmy.">
   <link rel="canonical" href="https://stapowiczmarcin-sys.github.io/podstawy-esp/">
-  <link rel="stylesheet" href="course.css">
-  <script src="course.js" defer></script>
+  <link rel="stylesheet" href="course.css?v=2">
+  <script src="course.js?v=2" defer></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -21,6 +21,9 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   </svg>
   <header>
     <div class="shell bar">
@@ -64,12 +67,20 @@
           <h2 data-en="Blink an LED" data-de="Eine LED blinkt">Migająca dioda LED</h2>
           <p data-en="Make the LED blink once a second. If it stays dark, check the polarity." data-de="Lass die LED im Sekundentakt blinken. Bleibt sie dunkel, prüfe die Polung.">Zaprogramuj diodę tak, by migała raz na sekundę. Jeśli nie świeci, sprawdź polaryzację.</p>
           <p class="wiring" data-en="Connect GPIO 25 through a 330 Ω resistor to the longer leg (anode). Connect the shorter leg (cathode) to GND." data-de="Verbinde GPIO 25 über einen 330-Ω-Widerstand mit dem längeren Bein (Anode). Das kürzere Bein (Kathode) kommt an GND.">Połącz GPIO 25 przez rezystor 330 Ω z dłuższą nóżką diody (anodą). Krótszą nóżkę (katodę) podłącz do GND.</p>
-          <p class="hint" data-en="The video description uses GPIO 2 and 220 Ω. For this diagram, set LED_PIN = 25 in the code." data-de="In der Videobeschreibung stehen GPIO 2 und 220 Ω. Setze für diesen Schaltplan LED_PIN = 25 im Code.">W opisie filmu jest wariant z GPIO 2 i 220 Ω. Dla tego schematu ustaw w kodzie LED_PIN = 25.</p>
-          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/AIeZXl07OZs">
-            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT40S">0:40</time><svg aria-hidden="true"><use href="#open"/></svg>
-          </a>
+          <p class="hint" data-en="The video description uses GPIO 2 and 220 Ω. The sketch here is ready for the diagram with GPIO 25 and 330 Ω." data-de="Die Videobeschreibung nennt GPIO 2 und 220 Ω. Der Sketch auf dieser Seite passt bereits zum Schaltplan mit GPIO 25 und 330 Ω.">Opis filmu podaje GPIO 2 i 220 Ω. Program na tej stronie jest już dopasowany do schematu z GPIO 25 i 330 Ω.</p>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-led"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/AIeZXl07OZs">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT40S">0:40</time>
+            </a>
+          </div>
         </div>
         <figure><a class="diagram" href="assets/led.svg"><img src="assets/led.svg" width="600" height="259" alt="ESP32 · GPIO 25 → 330 Ω → LED (+) · LED (−) → GND"></a></figure>
+        <section class="program" id="kod-led" tabindex="-1">
+          <a class="ino" href="kod/LED_01/LED_01.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="The LED stays on for half a second and off for half a second, repeating continuously." data-de="Die LED leuchtet eine halbe Sekunde, bleibt eine halbe Sekunde aus und blinkt so fortlaufend.">Dioda świeci przez pół sekundy, potem gaśnie na pół sekundy. Powtarza ten cykl bez końca.</p>
+          <p class="fix" data-en="If the LED stays dark, disconnect power. Check that the long leg goes through 330 Ω to GPIO 25 and the short leg to GND." data-de="Bleibt die LED dunkel, trenne den Strom. Das lange Bein gehört über 330 Ω an GPIO 25, das kurze an GND.">Jeśli dioda nie świeci, odłącz zasilanie i sprawdź, czy dłuższa nóżka prowadzi przez 330 Ω do GPIO 25, a krótsza do GND.</p>
+        </section>
       </article>
 
       <article id="przycisk">
@@ -78,12 +89,20 @@
           <h2 data-en="Read a button press" data-de="Einen Tastendruck erkennen">Jak odczytać wciśnięcie?</h2>
           <p data-en="Enable the internal pull-up resistor with INPUT_PULLUP. Pressing the button gives LOW and releasing it gives HIGH." data-de="Aktiviere den internen Pull-up-Widerstand mit INPUT_PULLUP. Beim Drücken liest du LOW, beim Loslassen HIGH.">Włącz wewnętrzny rezystor podciągający za pomocą INPUT_PULLUP. Wciśnięty przycisk daje stan LOW, a puszczony HIGH.</p>
           <p class="wiring" data-en="Connect the button between GPIO 4 and GND without an external resistor. Use diagonally opposite legs on a four-pin switch." data-de="Verbinde den Taster ohne externen Widerstand mit GPIO 4 und GND. Bei vier Beinen nimm zwei diagonal gegenüberliegende.">Podłącz przycisk między GPIO 4 a GND bez zewnętrznego rezystora. Jeśli ma cztery nóżki, wybierz dwie po przekątnej.</p>
-          <p class="hint" data-en="If you also use the LED from lesson 1, change LED_PIN from 2 to 25 in the code from the video description." data-de="Mit der LED aus Lektion 1 ändere LED_PIN im Code der Videobeschreibung von 2 auf 25.">Jeśli używasz też diody z lekcji 1, w kodzie z opisu filmu zmień LED_PIN z 2 na 25.</p>
-          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/73bIahK7mvI">
-            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT38S">0:38</time><svg aria-hidden="true"><use href="#open"/></svg>
-          </a>
+          <p class="hint" data-en="This sketch reports the result in Serial Monitor. You only need the button, without the extra LED from the video." data-de="Dieser Sketch zeigt den Zustand im seriellen Monitor an. Du brauchst nur den Taster, die zusätzliche LED aus dem Video entfällt.">W tym programie wynik zobaczysz w Monitorze portu szeregowego. Do ćwiczenia wystarczy przycisk, bez dodatkowej diody z filmu.</p>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-przycisk"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/73bIahK7mvI">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT38S">0:38</time>
+            </a>
+          </div>
         </div>
         <figure><a class="diagram" href="assets/przycisk.svg"><img src="assets/przycisk.svg" width="600" height="259" alt="GPIO 4 (INPUT_PULLUP) → SW → GND · HIGH → LOW → HIGH"></a></figure>
+        <section class="program" id="kod-przycisk" tabindex="-1">
+          <a class="ino" href="kod/Przycisk_02/Przycisk_02.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="Open Tools → Serial Monitor and set 115200 baud. Press the button for LOW, then release it for HIGH. The reading repeats every second." data-de="Öffne Werkzeuge → Serieller Monitor und wähle 115200 Baud. Drücke die Taste für LOW und lass sie für HIGH los. Der Status erscheint jede Sekunde.">Otwórz Narzędzia → Monitor portu szeregowego i ustaw 115200 baud. Naciśnij przycisk. Zobaczysz LOW. Po puszczeniu pojawi się HIGH. Program powtarza stan co sekundę.</p>
+          <p class="fix" data-en="Always LOW? Disconnect power and check for diagonally opposite switch pins. If the text is garbled, check the baud rate." data-de="Immer LOW? Trenne den Strom und prüfe, ob die Tasterpins diagonal gegenüberliegen. Bei unlesbaren Zeichen prüfe die Baudrate.">Ciągle widzisz LOW? Odłącz zasilanie i sprawdź, czy przewody są na przeciwległych rogach przycisku. Nieczytelne znaki oznaczają zwykle źle ustawioną prędkość monitora.</p>
+        </section>
       </article>
 
       <article id="potencjometr">
@@ -92,11 +111,19 @@
           <h2 data-en="Potentiometer and PWM" data-de="Potentiometer und PWM">Potencjometr i PWM</h2>
           <p data-en="Turn the knob to dim the LED. The ESP32 converts the ADC reading (0–4095) to a PWM duty value (0–255) using LEDC." data-de="Regle die Helligkeit der LED mit dem Drehknopf. Der ESP32 rechnet den ADC-Wert (0–4095) in einen PWM-Wert (0–255) für das LEDC-Modul um.">Pokrętłem regulujesz jasność diody. ESP32 przelicza odczyt ADC (0–4095) na wypełnienie sygnału PWM (0–255) w module LEDC.</p>
           <p class="wiring" data-en="Wire the outer pins of the 10 kΩ potentiometer to 3V3 and GND, and the centre pin (wiper) to GPIO 34. Keep the LED on GPIO 25 with 330 Ω as in lesson 1." data-de="Verbinde die äußeren Pins des 10-kΩ-Potis mit 3V3 und GND, die Mitte (Schleifer) mit GPIO 34. Die LED bleibt wie in Lektion 1 mit 330 Ω an GPIO 25.">Skrajne nóżki potencjometru 10 kΩ połącz z 3V3 i GND, a środkową (suwak) z GPIO 34. LED zostaje na GPIO 25 z rezystorem 330 Ω, tak jak w lekcji 1.</p>
-          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/Q_xyOrvS_yw">
-            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT47S">0:47</time><svg aria-hidden="true"><use href="#open"/></svg>
-          </a>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-potencjometr"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/Q_xyOrvS_yw">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT47S">0:47</time>
+            </a>
+          </div>
         </div>
         <figure><a class="diagram" href="assets/potencjometr.svg"><img src="assets/potencjometr.svg" width="600" height="332" alt="10 kΩ · 3V3 / GPIO 34 / GND · GPIO 25 → 330 Ω → LED → GND"></a></figure>
+        <section class="program" id="kod-potencjometr" tabindex="-1">
+          <a class="ino" href="kod/Potencjometr_03/Potencjometr_03.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="Turn the knob from one end to the other. The LED should fade smoothly from off to full brightness." data-de="Drehe den Knopf von Anschlag zu Anschlag. Die LED sollte sich stufenlos von aus bis ganz hell regeln lassen.">Przekręć pokrętło od jednego końca do drugiego. Jasność LED powinna zmieniać się płynnie od zgaszonej diody do pełnego światła.</p>
+          <p class="fix" data-en="If ledcAttach is not declared, select esp32 version 3.x in Boards Manager. If brightness stays fixed, check the centre pin on GPIO 34." data-de="Bei einer Fehlermeldung zu ledcAttach wähle esp32 in Version 3.x in der Boardverwaltung. Bei konstanter Helligkeit prüfe den mittleren Anschluss an GPIO 34.">Błąd „ledcAttach was not declared”? W Menedżerze płytek wybierz esp32 w wersji 3.x. Jeśli jasność się nie zmienia, sprawdź środkową nóżkę na GPIO 34.</p>
+        </section>
       </article>
 
       <article id="oled">
@@ -105,11 +132,19 @@
           <h2 data-en="Can you hit 50%?" data-de="Triffst du genau 50 %?">Trafisz w 50% na OLED?</h2>
           <p data-en="Show the knob position as a percentage and a bar on a 128 × 64 SSD1306 display. Turn the knob until the bar stops halfway." data-de="Zeige die Stellung des Potis auf dem SSD1306 (128 × 64) als Prozentwert und Balken an. Drehe den Knopf, bis der Balken genau in der Mitte steht.">Pokaż położenie pokrętła jako procent i pasek na ekranie SSD1306 (128 × 64). Spróbuj zatrzymać pasek dokładnie w połowie.</p>
           <p class="wiring" data-en="Keep the 10 kΩ potentiometer on GPIO 34. Connect VCC to 3V3, GND to GND, SDA to GPIO 21 and SCL to GPIO 22. The I²C address in the video is 0x3C." data-de="Das 10-kΩ-Poti bleibt an GPIO 34. Verbinde VCC mit 3V3, GND mit GND, SDA mit GPIO 21 und SCL mit GPIO 22. Die I²C-Adresse im Video ist 0x3C.">Zostaw potencjometr 10 kΩ na GPIO 34. Połącz VCC z 3V3, GND z GND, SDA z GPIO 21, a SCL z GPIO 22. Adres I²C w filmie to 0x3C.</p>
-          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/t_egqjk7kiE">
-            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT45S">0:45</time><svg aria-hidden="true"><use href="#open"/></svg>
-          </a>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-oled"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/t_egqjk7kiE">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT45S">0:45</time>
+            </a>
+          </div>
         </div>
         <figure><a class="diagram" href="assets/oled.svg"><img src="assets/oled.svg" width="600" height="322" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22"></a></figure>
+        <section class="program" id="kod-oled" tabindex="-1">
+          <a class="ino" href="kod/OLED_04/OLED_04.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="Turn the knob. The display shows 0–100% and a matching bar. Set it to 50% and check that the bar is half full." data-de="Drehe am Poti. Der Prozentwert und die Balkenlänge ändern sich. Bei 50 % sollte der Balken halb gefüllt sein.">Przekręć pokrętło. Na ekranie zmieniają się wartość od 0 do 100% i długość paska. Ustaw 50% i sprawdź, czy pasek zajmuje połowę szerokości.</p>
+          <p class="fix" data-en="Blank screen? Check SDA on GPIO 21 and SCL on GPIO 22. Open Serial Monitor at 115200 baud. If your module uses 0x3D, change OLED_ADDR and upload again." data-de="Leeres Display? Prüfe SDA an GPIO 21 und SCL an GPIO 22. Öffne den seriellen Monitor mit 115200 Baud. Bei Adresse 0x3D ändere OLED_ADDR und lade den Sketch erneut hoch.">Pusty ekran? Sprawdź SDA na GPIO 21 i SCL na GPIO 22. Otwórz Monitor portu szeregowego przy 115200 baud. Jeśli moduł ma adres 0x3D, zmień OLED_ADDR w kodzie i wgraj program ponownie.</p>
+        </section>
       </article>
 
       <article id="buzzer">
@@ -118,7 +153,10 @@
           <h2 data-en="Tune a piezo buzzer" data-de="Die Tonhöhe regeln">Zmień ton buzzera</h2>
           <p data-en="Use the knob on GPIO 34 to set the frequency from 1000 to 3000 Hz. The higher the number on the OLED, the higher the pitch." data-de="Stelle am Poti an GPIO 34 die Frequenz von 1000 bis 3000 Hz ein. Je höher die Zahl auf dem OLED, desto höher der Ton.">Potencjometrem na GPIO 34 ustawiasz częstotliwość od 1000 do 3000 Hz. Im wyższa wartość na ekranie OLED, tym wyższy dźwięk.</p>
           <p class="wiring" data-en="Keep the circuit from lesson 4. Remove any LED on GPIO 25. Connect the passive Murata PKM13EPYH4000-A0 piezo buzzer between GPIO 25 and GND in series with a 470 Ω resistor." data-de="Behalte die Schaltung aus Lektion 4 bei. Trenne ggf. die LED an GPIO 25. Schließe den passiven Piezo-Summer Murata PKM13EPYH4000-A0 mit einem 470-Ω-Widerstand in Reihe zwischen GPIO 25 und GND an.">Zostaw układ z lekcji 4. Odłącz LED, jeśli nadal jest na GPIO 25. Podłącz pasywny buzzer piezo Murata PKM13EPYH4000-A0 między GPIO 25 a GND, szeregowo z rezystorem 470 Ω.</p>
-          <span class="upcoming"><svg aria-hidden="true"><use href="#clock"/></svg><span data-en="Video coming soon" data-de="Video folgt in Kürze">Film w przygotowaniu</span></span>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-buzzer"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <span class="upcoming"><svg aria-hidden="true"><use href="#clock"/></svg><span data-en="Video coming soon" data-de="Video folgt in Kürze">Film w przygotowaniu</span></span>
+          </div>
         </div>
         <figure><a class="diagram" href="assets/buzzer.svg"><img src="assets/buzzer.svg" width="600" height="410" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22 · GPIO 25 → 470 Ω → PIEZO → GND"></a></figure>
         <div class="copy placement">
@@ -133,10 +171,75 @@
         <figure data-pl="Buzzer na płytce" data-en="Buzzer layout" data-de="Piezo-Summer">
           <a class="diagram" href="assets/plytka.svg"><img src="assets/plytka.svg" width="600" height="432" alt="GPIO 25 → A10 · 470 Ω B10–B15 · Murata PKM13EPYH4000-A0 E15–E17 · A17 → GND"></a>
         </figure>
+        <section class="program" id="kod-buzzer" tabindex="-1">
+          <a class="ino" href="kod/Buzzer_05/Buzzer_05.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="The piezo sounds continuously. Turn the knob to vary the pitch from 1000 to 3000 Hz and see the frequency on the OLED. Disconnect power to stop the sound." data-de="Der Summer erzeugt einen Dauerton. Das Poti regelt die Tonhöhe von 1000 bis 3000 Hz. Das OLED zeigt die Frequenz an. Zum Stoppen trenne die Stromversorgung.">Piezo zacznie wydawać ciągły dźwięk. Pokrętło zmienia jego częstotliwość od 1000 do 3000 Hz co 10 Hz, a OLED wyświetla bieżącą wartość. Aby przerwać dźwięk, odłącz zasilanie płytki.</p>
+          <p class="fix" data-en="No sound? Check for a passive piezo and a 470 Ω resistor on GPIO 25. If the OLED stays blank, check OLED_ADDR and the messages in Serial Monitor at 115200 baud." data-de="Kein Ton? Prüfe den passiven Piezo-Summer und den 470-Ω-Widerstand an GPIO 25. Bei leerem Display prüfe OLED_ADDR und die Meldungen im seriellen Monitor mit 115200 Baud.">Brak dźwięku? Użyj pasywnego piezo i sprawdź rezystor 470 Ω na GPIO 25. Jeśli OLED nie odpowiada, program nie włączy dźwięku. Sprawdź adres OLED_ADDR i komunikaty w Monitorze portu szeregowego przy 115200 baud.</p>
+        </section>
       </article>
+    </div>
+    <div class="pack">
+      <div>
+        <h3 data-en="All five lessons" data-de="Alle fünf Lektionen">Wszystkie lekcje w jednej paczce</h3>
+        <p data-en="Five sketches, six diagrams and setup instructions. Extract the ZIP and open just the .ino file for your lesson." data-de="Fünf Programme, sechs Schaltbilder und eine Anleitung. Entpacke die ZIP-Datei und öffne nur die .ino-Datei der gewünschten Lektion.">Pięć programów, sześć schematów i instrukcja. Rozpakuj ZIP i otwórz tylko plik .ino z folderu wybranej lekcji.</p>
+      </div>
+      <a href="Podstawy-ESP32.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download ZIP" data-de="ZIP laden">Pobierz ZIP</span></a>
     </div>
     <aside><svg aria-hidden="true"><use href="#info"/></svg><span data-en="Disconnect power before rewiring. Match the pin labels on your board, as their physical positions may differ from the diagram." data-de="Trenne vor dem Umstecken die Stromversorgung. Orientiere dich an der Pin-Beschriftung deiner Platine. Die Anordnung der Pins kann vom Schaltbild abweichen.">Przed zmianą połączeń odłącz zasilanie. Kieruj się oznaczeniami pinów na płytce. Ich rozmieszczenie może różnić się od schematu.</span></aside>
   </main>
+
+  <template id="sketch-tools">
+    <div class="guide">
+      <h3 data-en="Upload your sketch" data-de="Programm hochladen">Jak wgrać program</h3>
+      <ol>
+        <li>
+          <strong><span data-en="Install" data-de="Installiere">Zainstaluj</span> <a href="https://www.arduino.cc/en/software/" target="_blank" rel="noopener">Arduino IDE 2</a></strong>
+          <p data-en="Open the app on your computer. In Boards Manager, install esp32 by Espressif Systems, version 3.x." data-de="Öffne die IDE auf deinem Computer. Installiere in der Boardverwaltung das Paket esp32 von Espressif Systems in Version 3.x.">Uruchom Arduino IDE na komputerze. Na lewym pasku otwórz Menedżer płytek. Wyszukaj „esp32” i zainstaluj pakiet od Espressif Systems w wersji 3.x.</p>
+          <details class="setup">
+            <summary data-en="Can't find the ESP32 package?" data-de="ESP32-Paket fehlt?">Nie widzisz pakietu ESP32?</summary>
+            <p data-en="In Preferences, add this address to Additional Boards Manager URLs. Save, restart the IDE and search for esp32 again." data-de="Trage unter Einstellungen die folgende Adresse bei den zusätzlichen Boardverwalter-URLs ein. Speichere, starte die IDE neu und suche erneut nach esp32.">W preferencjach IDE dodaj ten adres w polu „Dodatkowe adresy URL do menadżera płytek”. Zapisz, uruchom IDE ponownie i wyszukaj esp32.</p>
+            <code class="index-url">https://espressif.github.io/arduino-esp32/package_esp32_index.json</code>
+            <button type="button" class="copy-url"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy URL" data-de="URL kopieren">Kopiuj adres</span></button>
+            <span class="feedback" role="status"></span>
+          </details>
+        </li>
+        <li>
+          <strong><span data-en="Open" data-de="Öffne">Otwórz</span> <span class="filename"></span></strong>
+          <p data-en="Download the .ino file and choose File → Open in Arduino IDE to open it. Allow the IDE to create a folder if prompted. Or paste the copied code over all the text in a new sketch." data-de="Lade die .ino-Datei herunter und öffne sie in der IDE über Datei → Öffnen. Bestätige bei Bedarf die Erstellung des Ordners. Oder ersetze den gesamten Inhalt eines neuen Sketches durch den kopierten Code.">Pobierz plik .ino. W Arduino IDE wybierz Plik → Otwórz i wskaż pobrany plik. Jeśli IDE zapyta o utworzenie folderu, potwierdź. Możesz też wkleić skopiowany kod w miejsce całej zawartości nowego szkicu.</p>
+          <p class="libraries" data-en="No extra libraries needed." data-de="Keine weiteren Bibliotheken nötig.">Nie potrzebujesz dodatkowych bibliotek.</p>
+          <p class="libraries oled-libs" data-en="In Library Manager install Adafruit SSD1306, Adafruit GFX Library and Adafruit BusIO. Accept the dependencies. Wire is included in the ESP32 package." data-de="Installiere in der Bibliotheksverwaltung Adafruit SSD1306, Adafruit GFX Library und Adafruit BusIO samt Abhängigkeiten. Wire ist im ESP32-Paket enthalten.">W Menedżerze bibliotek na lewym pasku zainstaluj Adafruit SSD1306, Adafruit GFX Library i Adafruit BusIO. Zgódź się na instalację zależności. Wire jest w pakiecie ESP32.</p>
+        </li>
+        <li>
+          <strong data-en="Select ESP32 Dev Module and the port" data-de="Wähle ESP32 Dev Module und den Port">Wybierz ESP32 Dev Module i port</strong>
+          <p data-en="Wire the circuit with the power off. Connect the ESP32 to your computer with a USB data cable. In Tools → Board select ESP32 Dev Module. In Tools → Port select the new port, e.g. COM4 on Windows." data-de="Verdrahte die Schaltung ohne Strom. Verbinde den ESP32 über ein USB-Datenkabel mit dem Computer. Wähle unter Werkzeuge → Board das ESP32 Dev Module und unter Port den neu erschienenen Anschluss, z. B. COM4 unter Windows.">Zmontuj układ bez zasilania. Podłącz ESP32 do komputera kablem USB z transmisją danych. W menu Narzędzia → Płytka wybierz ESP32 Dev Module, a w Narzędzia → Port wskaż nowy port, np. COM4 w Windows.</p>
+        </li>
+        <li>
+          <strong data-en="Verify (✓), then upload (→)" data-de="Überprüfen (✓), dann Hochladen (→)">Kliknij „Weryfikuj” (✓), potem „Prześlij” (→)</strong>
+          <p data-en="Wait for the upload to finish. The board runs the new sketch automatically and replaces the previous one." data-de="Warte, bis der Upload fertig ist. Der neue Sketch ersetzt das bisherige Programm und startet automatisch.">Jeśli weryfikacja przebiegła bez błędów, prześlij kod i poczekaj na zakończenie wgrywania. Nowy program zastąpi poprzedni i uruchomi się automatycznie.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="workspace">
+      <div class="source">
+        <div class="source-head">
+          <div class="file-label"><svg aria-hidden="true"><use href="#code"/></svg><span class="filename"></span></div>
+          <div class="actions">
+            <button type="button" class="copy-code" disabled><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy code" data-de="Code kopieren">Kopiuj kod</span></button>
+          </div>
+        </div>
+        <div class="feedback" role="status"></div>
+        <pre tabindex="0"><code></code></pre>
+        <p class="load-error" hidden data-en="Could not load the preview. Download the .ino file or the ZIP below." data-de="Vorschau nicht verfügbar. Lade die .ino-Datei oder das ZIP-Archiv unten herunter.">Podgląd kodu jest niedostępny. Pobierz plik .ino lub paczkę ZIP poniżej.</p>
+      </div>
+      <div class="outcome">
+        <h4><svg aria-hidden="true"><use href="#check"/></svg><span data-en="After uploading" data-de="Nach dem Hochladen">Po wgraniu</span></h4>
+        <details class="help">
+          <summary data-en="Something not working?" data-de="Etwas klappt nicht?">Co zrobić, jeśli nie działa?</summary>
+          <p data-en="No port? Try another USB data cable. Stuck at Connecting…? Hold BOOT on the board and release it when writing starts." data-de="Kein Port? Probiere ein anderes USB-Datenkabel. Bleibt die IDE bei Connecting… stehen, halte BOOT gedrückt, bis das Schreiben beginnt.">Brak portu? Sprawdź inny kabel USB z transmisją danych. Jeśli IDE zatrzymuje się na „Connecting…”, przytrzymaj BOOT na płytce i puść, gdy zacznie się zapis.</p>
+        </details>
+      </div>
+    </div>
+  </template>
 
   <template id="figure-tools">
     <figcaption>
