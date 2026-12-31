@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102235">
   <title>Podstawy ESP32 · Marcin Stapowicz</title>
-  <meta name="description" content="Pierwsze układy na ESP32. Dioda LED, przycisk, potencjometr, wyświetlacz OLED i buzzer piezo. Gotowe programy Arduino, instrukcje wgrywania, schematy połączeń i filmy.">
+  <meta name="description" content="Pięć ćwiczeń z ESP32. Listy części z ilościami, schematy połączeń, filmy, programy .ino i instrukcje wgrywania w Arduino IDE.">
   <link rel="canonical" href="https://stapowiczmarcin-sys.github.io/podstawy-esp/">
-  <link rel="stylesheet" href="course.css?v=2">
-  <script src="course.js?v=2" defer></script>
+  <link rel="stylesheet" href="course.css?v=3">
+  <script src="course.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,7 +19,7 @@
     <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
-    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
     <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></symbol>
@@ -155,7 +155,9 @@
           <p class="wiring" data-en="Keep the circuit from lesson 4. Remove any LED on GPIO 25. Connect the passive Murata PKM13EPYH4000-A0 piezo buzzer between GPIO 25 and GND in series with a 470 Ω resistor." data-de="Behalte die Schaltung aus Lektion 4 bei. Trenne ggf. die LED an GPIO 25. Schließe den passiven Piezo-Summer Murata PKM13EPYH4000-A0 mit einem 470-Ω-Widerstand in Reihe zwischen GPIO 25 und GND an.">Zostaw układ z lekcji 4. Odłącz LED, jeśli nadal jest na GPIO 25. Podłącz pasywny buzzer piezo Murata PKM13EPYH4000-A0 między GPIO 25 a GND, szeregowo z rezystorem 470 Ω.</p>
           <div class="lesson-actions">
             <a class="jump" href="#kod-buzzer"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
-            <span class="upcoming"><svg aria-hidden="true"><use href="#clock"/></svg><span data-en="Video coming soon" data-de="Video folgt in Kürze">Film w przygotowaniu</span></span>
+            <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/GuC5MVje15Y">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT44S">0:44</time>
+            </a>
           </div>
         </div>
         <figure><a class="diagram" href="assets/buzzer.svg"><img src="assets/buzzer.svg" width="600" height="410" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22 · GPIO 25 → 470 Ω → PIEZO → GND"></a></figure>
@@ -165,7 +167,7 @@
             <li data-en="Connect GPIO 25 to A10." data-de="Verbinde GPIO 25 mit A10.">Podłącz GPIO 25 do A10.</li>
             <li data-en="Place the 470 Ω resistor between B10 and B15." data-de="Setze den 470-Ω-Widerstand in B10 und B15.">Włóż końce rezystora 470 Ω w B10 i B15.</li>
             <li data-en="Insert the piezo pins into E15 and E17." data-de="Stecke die beiden Pins des Summers in E15 und E17.">Włóż nóżki piezo w E15 i E17.</li>
-            <li data-en="Connect A17 to GND." data-de="Verbinde A17 mit GND.">Połącz A17 z GND.</li>
+            <li data-en="Connect A17 to the GND row from lesson 4 with a male–male jumper." data-de="Verbinde A17 mit einem Stift–Stift-Kabel mit der GND-Reihe aus Lektion 4.">Przewodem męsko–męskim połącz A17 z rzędem GND z lekcji 4.</li>
           </ol>
         </div>
         <figure data-pl="Buzzer na płytce" data-en="Buzzer layout" data-de="Piezo-Summer">
@@ -181,12 +183,34 @@
     <div class="pack">
       <div>
         <h3 data-en="All five lessons" data-de="Alle fünf Lektionen">Wszystkie lekcje w jednej paczce</h3>
-        <p data-en="Five sketches, six diagrams and setup instructions. Extract the ZIP and open just the .ino file for your lesson." data-de="Fünf Programme, sechs Schaltbilder und eine Anleitung. Entpacke die ZIP-Datei und öffne nur die .ino-Datei der gewünschten Lektion.">Pięć programów, sześć schematów i instrukcja. Rozpakuj ZIP i otwórz tylko plik .ino z folderu wybranej lekcji.</p>
+        <p data-en="Five Arduino sketches, parts lists, six diagrams and setup instructions. Extract the ZIP and open the .ino file for your lesson." data-de="Fünf Programme, Teilelisten, sechs Schaltbilder und eine Anleitung. Entpacke die ZIP-Datei und öffne die .ino-Datei der gewünschten Lektion.">Pięć programów, listy części, sześć schematów i instrukcja. Rozpakuj ZIP i otwórz w Arduino IDE plik .ino z folderu wybranej lekcji.</p>
       </div>
       <a href="Podstawy-ESP32.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download ZIP" data-de="ZIP laden">Pobierz ZIP</span></a>
     </div>
     <aside><svg aria-hidden="true"><use href="#info"/></svg><span data-en="Disconnect power before rewiring. Match the pin labels on your board, as their physical positions may differ from the diagram." data-de="Trenne vor dem Umstecken die Stromversorgung. Orientiere dich an der Pin-Beschriftung deiner Platine. Die Anordnung der Pins kann vom Schaltbild abweichen.">Przed zmianą połączeń odłącz zasilanie. Kieruj się oznaczeniami pinów na płytce. Ich rozmieszczenie może różnić się od schematu.</span></aside>
   </main>
+
+  <template id="materials-template">
+    <div class="lesson-heading">
+      <a class="parts-jump"><svg aria-hidden="true"><use href="#list"/></svg><span data-en="Parts list" data-de="Teileliste">Lista części</span> ↓</a>
+    </div>
+    <section class="materials" tabindex="-1">
+      <div class="kit-head">
+        <h3 data-en="What you need" data-de="Das brauchst du">Lista części</h3>
+        <div class="scope">
+          <button type="button" aria-pressed="true" data-en="This lesson" data-de="Diese Lektion">Ta lekcja</button>
+          <button type="button" aria-pressed="false" data-en="Full course" data-de="Ganzer Kurs">Cały kurs</button>
+        </div>
+      </div>
+      <p class="kit-note"></p>
+      <ul class="shopping-list"></ul>
+      <p class="wire-note"><span data-en="Place the ESP32 next to the breadboard. Push the female ends onto the ESP32 header pins and the male ends into the breadboard. Holes A–E in the same row are connected." data-de="Lege den ESP32 neben das Steckbrett. Stecke die Buchsen auf die Pins des ESP32 und die Stifte ins Steckbrett. Die Kontakte A–E einer Reihe sind verbunden.">Połóż ESP32 obok płytki stykowej. Końcówki żeńskie nasuń na piny ESP32, męskie wsuń w płytkę. Otwory A–E w jednym rzędzie są ze sobą połączone.</span> <span class="bridges"></span></p>
+      <div class="kit-foot">
+        <a class="catalogue" target="_blank" rel="noopener"><span data-en="Course parts in the catalogue" data-de="Kursteile im Katalog">Części do kursu w katalogu</span> ↗</a>
+        <a class="kit-download" download><svg aria-hidden="true"><use href="#download"/></svg>Arduino IDE · <span></span></a>
+      </div>
+    </section>
+  </template>
 
   <template id="sketch-tools">
     <div class="guide">

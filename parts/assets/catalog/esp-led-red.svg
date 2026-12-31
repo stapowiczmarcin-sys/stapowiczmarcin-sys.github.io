@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="212" viewBox="0 0 360 212" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, Helvetica, sans-serif">
+<title>LED · 5 mm</title>
+<defs>
+<linearGradient id="lead" x2="0" y2="1"><stop offset="0.00" stop-color="#92a6b6"/><stop offset="0.50" stop-color="#ffffff"/><stop offset="1.00" stop-color="#859bac"/></linearGradient><linearGradient id="lens" x2="0" y2="1"><stop offset="0.00" stop-color="#db141d"/><stop offset="0.25" stop-color="#ff7769"/><stop offset="0.50" stop-color="#f8372c"/><stop offset="0.75" stop-color="#fa221d"/><stop offset="1.00" stop-color="#b31a21"/></linearGradient>
+</defs>
+<rect width="360" height="212" fill="white"/>
+<g transform="translate(180 106) rotate(34)">
+<g fill="url(#lead)" stroke="#4b667a" stroke-width="1.5">
+  <rect x="-37" y="-18" width="146" height="6" rx="1.4"/>
+  <rect x="-37" y="12" width="123" height="6" rx="1.4"/>
+  <rect x="-3" y="-19" width="11" height="8" rx="1.4"/>
+  <rect x="-3" y="11" width="11" height="8" rx="1.4"/>
+</g>
+<path d="M-22-35H-73a35 35 0 0 0 0 70h51z" fill="url(#lens)" stroke="#af1620" stroke-width="2.6"/>
+<path d="M-22-18h-50v9m50 24h-34l-12-5V1l18-6h10v20" fill="#79091d" stroke="#79091d" stroke-width="4" opacity=".39"/>
+<path d="M-94-12q5-12 21-12h26" fill="none" stroke="#ffdad5" stroke-width="6.8"/>
+<path d="M-87 25q6 4 21 4h26" fill="none" stroke="#ff7664" stroke-width="2.5"/>
+<rect x="-35" y="-40" width="14" height="80" rx="4" fill="url(#lens)" stroke="#bb2027" stroke-width="2.6"/>
+<path d="M-30-31v16" stroke="#ffbeb6" stroke-width="3"/>
+</g>
+</svg>

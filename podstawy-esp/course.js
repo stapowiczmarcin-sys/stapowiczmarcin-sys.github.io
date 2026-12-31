@@ -111,12 +111,115 @@ async function loadSketch(article) {
   }
 }
 
+// The ESP32 sits next to the breadboard. One common ground and one 3V3
+// feed are shared on the breadboard, so count both types of jumper.
+const courseParts = {
+  board: ['esp32-wroom-usbc', 'ESP32-WROOM-32 · USB-C · 38 wlutowanych pinów', 'ESP32-WROOM-32 · USB-C · 38 soldered pins', 'ESP32-WROOM-32 · USB-C · 38 eingelötete Pins'],
+  cable: ['esp-usb-data', 'Kabel USB-C z transmisją danych', 'USB-C data cable', 'USB-C-Datenkabel'],
+  breadboard: ['esp-breadboard', 'Płytka stykowa 400 pól', '400-point breadboard', 'Steckbrett mit 400 Kontakten'],
+  fm: ['dupont', 'Dupont żeńsko–męski (F–M)', 'Female–male jumper (F–M)', 'Dupont Buchse–Stift (F–M)'],
+  mm: ['dupont', 'Dupont męsko–męski (M–M)', 'Male–male jumper (M–M)', 'Dupont Stift–Stift (M–M)'],
+  led: ['esp-led-red', 'Czerwona dioda LED 5 mm', 'Red 5 mm LED', 'Rote 5-mm-LED'],
+  r330: ['esp-r330', 'Rezystor 330 Ω · 0,25 W', '330 Ω resistor · ¼ W', 'Widerstand 330 Ω · 0,25 W'],
+  button: ['esp-button', 'Przycisk chwilowy 6 × 6 mm · NO', 'Momentary button 6 × 6 mm · NO', 'Taster 6 × 6 mm · Schließer'],
+  pot: ['esp-pot10k', 'Potencjometr liniowy 10 kΩ', '10 kΩ linear potentiometer', 'Lineares Potentiometer 10 kΩ'],
+  oled: ['oled12864', 'OLED SSD1306 · 128 × 64 · I²C · 4 piny', 'SSD1306 OLED · 128 × 64 · I²C · 4 pins', 'OLED SSD1306 · 128 × 64 · I²C · 4 Pins'],
+  piezo: ['esp-piezo', 'Pasywny buzzer piezo · Murata PKM13EPYH4000-A0', 'Passive piezo · Murata PKM13EPYH4000-A0', 'Passiver Piezo-Summer · Murata PKM13EPYH4000-A0'],
+  r470: ['esp-r470', 'Rezystor 470 Ω · 0,25 W', '470 Ω resistor · ¼ W', 'Widerstand 470 Ω · 0,25 W']
+};
+const basicKit = {board: 1, cable: 1, breadboard: 1};
+const kits = {
+  led: { ...basicKit, fm: 2, led: 1, r330: 1 },
+  przycisk: { ...basicKit, fm: 2, button: 1 },
+  potencjometr: { ...basicKit, fm: 4, mm: 1, led: 1, r330: 1, pot: 1 },
+  oled: { ...basicKit, fm: 5, mm: 2, pot: 1, oled: 1 },
+  buzzer: { ...basicKit, fm: 6, mm: 3, pot: 1, oled: 1, piezo: 1, r470: 1 }
+};
+const fullKit = {};
+for (const key of Object.keys(courseParts)) {
+  fullKit[key] = Math.max(...Object.values(kits).map(kit => kit[key] || 0));
+}
+const kitNotes = {
+  led: ['Liczby oznaczają sztuki potrzebne do montażu. Kliknij nazwę, żeby otworzyć część w katalogu.', 'Quantities are for one build. Select any part to see it in the catalogue.', 'Die Mengen gelten für einen Aufbau. Klicke auf ein Teil, um es im Katalog zu öffnen.'],
+  przycisk: ['Do zestawu z lekcji 1 dodaj przycisk. Odłóż diodę i rezystor do lekcji 3.', 'Add a button to the kit from lesson 1. Set the LED and resistor aside for lesson 3.', 'Ergänze den Taster. Lege LED und Widerstand aus Lektion 1 für Lektion 3 zur Seite.'],
+  potencjometr: ['Wykorzystaj diodę i rezystor 330 Ω z lekcji 1. Dołóż potencjometr i przewody.', 'Reuse the LED and 330 Ω resistor from lesson 1. Add the potentiometer and jumpers.', 'Verwende LED und 330-Ω-Widerstand aus Lektion 1. Ergänze Poti und Kabel.'],
+  oled: ['Z lekcji 3 zostaw potencjometr. Dołóż OLED z wlutowanymi pinami i przewody. Odłącz LED i rezystor.', 'Keep the potentiometer from lesson 3. Add an OLED with soldered header pins and jumpers. Remove the LED and resistor.', 'Behalte das Poti aus Lektion 3. Ergänze ein OLED mit eingelöteter Stiftleiste und Kabel. Entferne LED und Widerstand.'],
+  buzzer: ['Zostaw układ z lekcji 4. Dołóż pasywne piezo, rezystor 470 Ω i po jednym przewodzie każdego typu.', 'Keep the circuit from lesson 4. Add a passive piezo, a 470 Ω resistor and one more jumper of each type.', 'Behalte den Aufbau aus Lektion 4. Ergänze einen passiven Piezo-Summer, 470 Ω und je ein Kabel beider Typen.'],
+  all: ['Jeden zestaw na pięć lekcji wykonywanych po kolei. Liczby oznaczają pojedyncze elementy, nawet jeśli sklep sprzedaje je w paczkach.', 'One kit for all five lessons done in sequence. Quantities are individual pieces even when sold in packs.', 'Ein Satz für alle fünf Lektionen nacheinander. Die Zahlen sind Stückzahlen, auch wenn der Shop Sets anbietet.']
+};
+const bridges = {
+  potencjometr: ['Każdą nóżkę potencjometru włóż w rząd o innym numerze. Przewodem M–M połącz katodę diody z rzędem GND potencjometru.', 'Put each pin of the potentiometer in a different numbered row. Use the M–M jumper to connect the LED cathode to the GND row of the potentiometer.', 'Stecke die drei Pins des Potis in Reihen mit unterschiedlichen Nummern. Verbinde die LED-Kathode per Stift–Stift-Kabel mit der GND-Reihe des Potis.'],
+  oled: ['Jednym przewodem M–M połącz GND ekranu z GND potencjometru, drugim VCC ekranu z 3V3 potencjometru.', 'Run one M–M jumper from OLED GND to potentiometer GND and one from OLED VCC to the 3V3 end of the potentiometer.', 'Verbinde per Stift–Stift-Kabel GND am OLED mit GND am Poti und über ein zweites Kabel VCC am OLED mit 3V3 am Poti.'],
+  buzzer: ['Dwa przewody M–M zostają przy ekranie jak w lekcji 4. Trzecim połącz A17 z GND.', 'Keep both M–M jumpers on the OLED from lesson 4. Connect A17 to GND with the third jumper.', 'Behalte die beiden Stift–Stift-Kabel am OLED aus Lektion 4. Verbinde A17 über das dritte Kabel mit GND.'],
+  all: ['Przewody M–M łączą rzędy na płytce stykowej. Nigdy nie łącz 3V3 bezpośrednio z GND.', 'Use M–M jumpers between breadboard rows. Never connect 3V3 directly to GND.', 'Stift–Stift-Kabel verbinden Reihen auf dem Steckbrett. Verbinde 3V3 nie direkt mit GND.']
+};
+const photos = { board: 'esp32-wroom-usbc.png', fm: 'dupont.webp', mm: 'dupont.webp', oled: 'oled12864.webp' };
+
+function renderMaterials(article, lang) {
+  const panel = article.querySelector('.materials');
+  const all = panel.querySelector('.scope button:last-child').getAttribute('aria-pressed') === 'true';
+  const langIndex = {pl: 0, en: 1, de: 2}[lang];
+  const catalogueLang = lang === 'pl' ? 'pl' : 'en';
+  const topic = all ? 'all' : article.id;
+  panel.querySelector('.kit-note').textContent = kitNotes[topic][langIndex];
+  panel.querySelector('.bridges').textContent = bridges[topic]?.[langIndex] || '';
+  panel.querySelector('.catalogue').href = '../parts/?project=Podstawy%20ESP32&lang=' + catalogueLang + '#partsGrid';
+  const rows = Object.entries(all ? fullKit : kits[article.id]).map(([key, count]) => {
+    const [id, ...names] = courseParts[key];
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '../parts/?part=' + id + '&lang=' + catalogueLang + '#partsGrid';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const photo = document.createElement('img');
+    photo.alt = '';
+    photo.loading = 'lazy';
+    photo.src = '../parts/assets/catalog/' + (photos[key] || id + '.svg');
+    const qty = document.createElement('b');
+    qty.textContent = count + ' ×';
+    const label = document.createElement('span');
+    // Keep connector names and units together on small screens.
+    label.textContent = names[langIndex].replace('USB-C', 'USB‑C').replace(/ (Ω|kΩ|W|mm)(?= |$)/g, '\u00a0$1');
+    const arrow = document.createElement('i');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    link.append(photo, qty, label, arrow);
+    row.append(link);
+    return row;
+  });
+  panel.querySelector('ul').replaceChildren(...rows);
+}
+
+for (const article of lessons) {
+  const fragment = document.querySelector('#materials-template').content.cloneNode(true);
+  const title = fragment.querySelector('.lesson-heading');
+  const counter = article.querySelector('small');
+  counter.before(title);
+  title.prepend(counter);
+  const panel = fragment.querySelector('.materials');
+  panel.id = 'czesci-' + article.id;
+  title.querySelector('a').href = '#' + panel.id;
+  const sketch = article.querySelector('.ino');
+  const download = panel.querySelector('.kit-download');
+  download.href = sketch.href;
+  download.querySelector('span').textContent = sketch.pathname.split('/').pop();
+  article.querySelector('figure').after(panel);
+  const options = panel.querySelectorAll('.scope button');
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      for (const item of options) item.setAttribute('aria-pressed', String(item === option));
+      renderMaterials(article, language.value);
+    });
+  }
+}
+
 const messages = document.querySelectorAll('[data-en]:not(figure)');
 for (const node of messages) node.dataset.pl = node.textContent;
 
 function translate(lang) {
   language.value = lang;
   document.documentElement.lang = lang;
+  for (const article of lessons) renderMaterials(article, lang);
   for (const node of messages) node.textContent = node.dataset[lang];
   document.querySelector('.pot + .name span').dataset.mini = { pl: 'Pokrętło', en: 'Knob', de: 'Poti' }[lang];
   document.title = document.querySelector('h1').textContent + ' · Marcin Stapowicz';
@@ -129,7 +232,7 @@ function translate(lang) {
 }
 
 function showLesson(hash) {
-  const lessonHash = hash.replace(/^#kod-/, '#');
+  const lessonHash = hash.replace(/^#(?:kod|czesci)-/, '#');
   const active = links.find(link => link.hash === lessonHash) || links[0];
   for (const link of links) {
     if (link === active) link.setAttribute('aria-current', 'step');
@@ -165,7 +268,7 @@ window.addEventListener('hashchange', () => showLesson(location.hash));
 syncPage();
 
 // A direct link can target a sketch that was hidden during the first layout.
-if (location.hash.startsWith('#kod-')) {
+if (/^#(?:kod|czesci)-/.test(location.hash)) {
   const target = document.getElementById(location.hash.slice(1));
   requestAnimationFrame(() => target?.scrollIntoView({ block: 'start' }));
 }

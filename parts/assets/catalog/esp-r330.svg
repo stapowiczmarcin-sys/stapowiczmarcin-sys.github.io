@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="212" viewBox="0 0 360 212" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, Helvetica, sans-serif">
+<title>330 Ω ±5%</title>
+<defs>
+<linearGradient id="lead" x2="0" y2="1"><stop offset="0.00" stop-color="#92a6b6"/><stop offset="0.50" stop-color="#ffffff"/><stop offset="1.00" stop-color="#859bac"/></linearGradient><linearGradient id="ceramic" x2="0" y2="1"><stop offset="0.00" stop-color="#eac696"/><stop offset="0.25" stop-color="#ffead0"/><stop offset="0.50" stop-color="#f4daaf"/><stop offset="0.75" stop-color="#e9c398"/><stop offset="1.00" stop-color="#cc9d6f"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop offset="0.00" stop-color="#c39940"/><stop offset="0.25" stop-color="#f7da7a"/><stop offset="0.50" stop-color="#d6ae49"/><stop offset="0.75" stop-color="#956721"/><stop offset="1.00" stop-color="#c19834"/></linearGradient>
+</defs>
+<rect width="360" height="212" fill="white"/>
+<rect x="56" y="85" width="248" height="8" rx="2" fill="url(#lead)" stroke="#5a738a" stroke-width="1.8"/>
+<path d="M106 78q4-14 16-14h14q9 0 17 4h54q8-4 17-4h14q12 0 16 14l2 11-2 11q-4 14-16 14h-14q-9 0-17-4h-54q-8 4-17 4h-14q-12 0-16-14l-2-11z" fill="url(#ceramic)" stroke="#764924" stroke-width="2.6"/>
+<path d="M126 65.5h11v47h-11Z" fill="#ee781b"/>
+<path d="M153 69.5h11v39h-11Z" fill="#ee781b"/>
+<path d="M180 69.5h11v39h-11Z" fill="#704022"/>
+<path d="M226 65.5h11v47h-11Z" fill="url(#gold)" stroke="#ac7e25" stroke-width=".6"/>
+<path d="M114 81q3-8 13-8h8l16 4h58l14-4h13q9 0 11 8" stroke="#fff" opacity=".35" stroke-width="5" fill="none"/>
+<text x="180" y="159" text-anchor="middle" font-size="27" fill="#152e44" font-weight="bold">330 Ω</text>
+</svg>

@@ -80,7 +80,7 @@ h2 { font-size: clamp(27px, 2.55vw, 36px); letter-spacing: -.045em; line-height:
 .copy .wiring { margin-top: 13px; font-weight: 550; color: var(--ink) }
 .copy .hint { margin-top: 12px; font-size: 15px }
 .lesson-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px }
-.film, .upcoming, .jump, .pack a {
+.film, .jump, .pack a {
   display: inline-flex; gap: 10px; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 730; line-height: 1.35;
   border-radius: 11px; padding: 13px 16px;
@@ -92,7 +92,6 @@ h2 { font-size: clamp(27px, 2.55vw, 36px); letter-spacing: -.045em; line-height:
 .film:hover { background: #234667 }
 .film svg:first-child { width: 26px }
 time { color: #d3deea; font: 600 14px var(--mono); padding-left: 11px; border-left: 1px solid #6c849d }
-.upcoming { background: #f2eafb; color: #593680 }
 figure { display: flex; flex-direction: column; min-width: 0; background: #f5f8fc; border: 1px solid #dfe7ef; border-radius: 14px; padding: 12px 20px 19px }
 figcaption, .modal-head { font-size: 17px; gap: 16px; margin-bottom: 10px }
 figcaption strong, .modal-head strong { margin-right: auto; letter-spacing: -.02em }
@@ -109,12 +108,46 @@ body:has(dialog[open]) { overflow: hidden }
 .modal-head { position: sticky; top: 0; background: #fff; padding: 8px 20px; border-bottom: 1px solid var(--line); margin: 0 }
 .pan { overflow: auto; padding: 12px; overscroll-behavior: contain }
 .pan img { min-width: 610px; margin-inline: auto }
+.lesson-heading, .kit-head, .kit-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
+}
+.parts-jump, .kit-foot a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; color: #115b79; font-size: 15px; font-weight: 680;
+}
+.parts-jump { font-size: 14px }
+.parts-jump:hover, .kit-foot a:hover, .shopping-list a:hover span { text-decoration: underline; text-underline-offset: 3px }
+.materials {
+  grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--line); padding-top: 24px; scroll-margin-top: 12px;
+}
+.materials:focus { outline: none }
+.scope { display: flex; background: var(--paper); padding: 4px; border-radius: 12px }
+.scope button { border-radius: 9px; padding: 6px 16px; min-height: 38px; justify-content: center }
+.scope [aria-pressed=true] { color: white; background: var(--ink) }
+.kit-note { margin: 8px 0 15px; color: var(--secondary) }
+.shopping-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4%;
+  margin: 0; padding: 0; list-style: none;
+}
+.shopping-list li { display: grid; border-top: 1px solid #e0e8ee }
+.shopping-list a {
+  display: grid; grid-template-columns: 68px auto minmax(0, 1fr) 18px; align-items: center; gap: 12px;
+  padding: 7px 8px 7px 0; color: #154e69; font-weight: 620; line-height: 1.36; overflow-wrap: anywhere;
+}
+.shopping-list a:hover { background: #f5f9fc }
+.shopping-list span { text-wrap: balance }
+.shopping-list img { width: 100%; height: 48px; object-fit: contain; mix-blend-mode: multiply }
+.shopping-list b { padding: 5px 8px; border-radius: 6px; color: #244e24; background: #edf9dc; white-space: nowrap; font: bold 15px var(--mono) }
+.shopping-list i { font: 600 17px system-ui; color: #557285 }
+.wire-note { margin-top: 12px; padding: 13px 15px; background: var(--paper); border-radius: 9px; color: var(--secondary); font-size: 15px }
+.kit-foot { margin-top: 12px }
+.kit-foot .kit-download { background: var(--lime); color: var(--ink); padding: 10px 14px; border-radius: 9px; font-size: 14px }
+.kit-download span { overflow-wrap: anywhere }
 .program {
   display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start;
   border-top: 1px solid var(--line); padding-top: 30px; scroll-margin-top: 12px;
 }
 .program:focus { outline: none }
-.program h3, .pack h3 { margin: 0; font-size: 26px; letter-spacing: -.04em; line-height: 1.16 }
+.program h3, .pack h3, .kit-head h3 { margin: 0; font-size: 26px; letter-spacing: -.04em; line-height: 1.16 }
 .guide ol { list-style: none; counter-reset: step; padding: 0; margin: 0 }
 .guide li { counter-increment: step; position: relative; margin-top: 19px; padding-left: 40px; overflow-wrap: anywhere }
 .guide li::before {
@@ -207,7 +240,18 @@ pre .value { color: #c9f478 }
   h2 { margin: 8px 0 10px }
   .lesson-actions { margin-top: 16px }
   .program { padding-top: 20px; margin-top: 10px }
-  .program h3 { font-size: 23px }
+  .materials { padding-top: 20px; margin-top: 12px }
+  .program h3, .kit-head h3 { font-size: 23px }
+  .lesson-heading { gap: 6px }
+  .parts-jump { font-size: 13px; gap: 3px }
+  .parts-jump svg { width: 17px }
+  .scope button { padding: 6px 10px }
+  .shopping-list { grid-template-columns: minmax(0, 1fr) }
+  .shopping-list a { grid-template-columns: 52px auto minmax(0, 1fr) 15px; gap: 9px; font-size: 15px; padding-right: 1px }
+  .shopping-list img { height: 40px }
+  .shopping-list b { padding: 4px 6px; font-size: 14px }
+  .kit-note, .wire-note { font-size: 14px }
+  .wire-note { padding: 10px 12px }
   .pack { padding: 20px }
   .source-head { padding: 14px }
   .guide li { padding-left: 34px }
@@ -224,6 +268,9 @@ pre .value { color: #c9f478 }
   aside { padding: 14px 4px 24px; font-size: 13px }
 }
 @media (max-width: 550px) {
+  .scope, .kit-foot a { width: 100%; justify-content: center }
+  .scope button { flex: 1; padding-inline: 3px }
+  .kit-foot .kit-download { padding-inline: 4px; flex-wrap: wrap }
   .lesson-actions { gap: 7px }
   .lesson-actions > * { flex: 1 1 auto; gap: 6px; padding-inline: 8px; font-size: 14px }
   .film svg:first-child { width: 21px }
@@ -252,7 +299,8 @@ pre .value { color: #c9f478 }
   #lessons a:not([aria-current]):hover { transform: none }
 }
 @media print {
-  header, #lessons, button, .save, .lesson-actions, dialog, .pack, .actions { display: none }
+  header, #lessons, button, .save, .lesson-actions, dialog, .pack, .actions, .parts-jump, .kit-foot, .scope { display: none }
+  .shopping-list li { break-inside: avoid }
   .program { display: block }
   .source { margin: 16px 0; background: white; color: black }
   .source-head { background: white }

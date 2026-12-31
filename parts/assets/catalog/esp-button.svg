@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="212" viewBox="0 0 360 212" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, Helvetica, sans-serif">
+<title>Tact switch · 6 × 6 mm</title>
+<defs>
+<linearGradient id="silver" x2="0" y2="1"><stop offset="0.00" stop-color="#fcfdfe"/><stop offset="0.50" stop-color="#f1f5fa"/><stop offset="1.00" stop-color="#c4d2dd"/></linearGradient>
+<linearGradient id="black" x2="1" y2="0"><stop offset="0.00" stop-color="#152c43"/><stop offset="0.33" stop-color="#355269"/><stop offset="0.67" stop-color="#273f55"/><stop offset="1.00" stop-color="#0f2235"/></linearGradient><linearGradient id="cap" x2="0" y2="1"><stop offset="0.00" stop-color="#ffed75"/><stop offset="0.50" stop-color="#ffd934"/><stop offset="1.00" stop-color="#f7af18"/></linearGradient>
+</defs>
+<rect width="360" height="212" fill="white"/>
+<g stroke="#152e44" stroke-width="2.6">
+<g transform="translate(0 0)">
+<path d="M130 67h-27q-10 0-12 12l-2 18h14l2-14h25zM230 67h27q10 0 12 12l2 18h-14l-2-14h-25z" fill="url(#silver)"/></g>
+<g transform="translate(0 69)">
+<path d="M130 67h-27q-10 0-12 12l-2 18h14l2-14h25zM230 67h27q10 0 12 12l2 18h-14l-2-14h-25z" fill="url(#silver)"/></g>
+<rect x="121" y="52" width="118" height="110" rx="10" fill="url(#black)"/>
+<rect x="121" y="42" width="118" height="106" rx="10" fill="url(#silver)"/>
+<circle cx="135" cy="55" r="5.6" fill="url(#black)"/>
+<circle cx="225" cy="55" r="5.6" fill="url(#black)"/>
+<circle cx="135" cy="135" r="5.6" fill="url(#black)"/>
+<circle cx="225" cy="135" r="5.6" fill="url(#black)"/>
+<ellipse cx="180" cy="96" rx="41" ry="38" fill="#30495d"/>
+<path d="M147 84v13a33 29 0 0 0 66 0V84" fill="#c78116"/>
+<ellipse cx="180" cy="84" rx="33" ry="30" fill="url(#cap)"/>
+</g>
+<path d="M158 80q5-16 24-16" fill="none" stroke="#fff4af" stroke-width="5"/>
+</svg>

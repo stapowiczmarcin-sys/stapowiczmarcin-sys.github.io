@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="212" viewBox="0 0 360 212" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, Helvetica, sans-serif">
+<title>B10K · 10 kΩ</title>
+<defs>
+<linearGradient id="steel" x2="1" y2="0"><stop offset="0.00" stop-color="#778c9c"/><stop offset="0.25" stop-color="#d4e0ea"/><stop offset="0.50" stop-color="#f9fcff"/><stop offset="0.75" stop-color="#c9d5df"/><stop offset="1.00" stop-color="#93a9b9"/></linearGradient>
+<linearGradient id="silver" x2="0" y2="1"><stop offset="0.00" stop-color="#fcfdfe"/><stop offset="0.50" stop-color="#f1f5fa"/><stop offset="1.00" stop-color="#c4d2dd"/></linearGradient>
+<linearGradient id="black" x2="1" y2="0"><stop offset="0.00" stop-color="#152c43"/><stop offset="0.33" stop-color="#355269"/><stop offset="0.67" stop-color="#273f55"/><stop offset="1.00" stop-color="#0f2235"/></linearGradient><linearGradient id="bakelite" x2="0" y2="1"><stop offset="0.00" stop-color="#e39849"/><stop offset="1.00" stop-color="#a05833"/></linearGradient>
+</defs>
+<rect width="360" height="212" fill="white"/>
+<g stroke="#152e44" stroke-width="2.4">
+<g transform="translate(0 0)">
+<rect x="135" y="119" width="20" height="61" rx="6" fill="url(#steel)"/>
+<rect x="141" y="160" width="8" height="13" rx="4" fill="#fff" stroke-width="1.6"/></g>
+<g transform="translate(35 0)">
+<rect x="135" y="119" width="20" height="61" rx="6" fill="url(#steel)"/>
+<rect x="141" y="160" width="8" height="13" rx="4" fill="#fff" stroke-width="1.6"/></g>
+<g transform="translate(70 0)">
+<rect x="135" y="119" width="20" height="61" rx="6" fill="url(#steel)"/>
+<rect x="141" y="160" width="8" height="13" rx="4" fill="#fff" stroke-width="1.6"/></g>
+<path d="M122 78h116v62q0 9-9 9h-98q-9 0-9-9z" fill="url(#bakelite)"/>
+<circle cx="180" cy="87" r="57" fill="url(#steel)"/>
+<circle cx="180" cy="87" r="50" fill="url(#silver)" stroke="#7c8f9e"/>
+<path d="M180 45l36 21v42l-36 21-36-21V66z" fill="url(#steel)"/>
+<circle cx="180" cy="87" r="33" fill="url(#black)"/>
+<circle cx="180" cy="87" r="27" fill="url(#steel)" stroke-dasharray="2 5" stroke-width="4"/>
+<circle cx="180" cy="87" r="21" fill="url(#silver)"/>
+<path d="M167 100l26-26" stroke-width="6"/>
+</g>
+<rect x="147" y="124" width="66" height="23" rx="5" fill="#83492d"/>
+<text x="180" y="141" fill="#fff" font-weight="bold" font-size="15" text-anchor="middle">B10K</text>
+</svg>

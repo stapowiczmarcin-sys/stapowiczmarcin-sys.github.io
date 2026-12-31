@@ -2,13 +2,16 @@
 
 const parts = window.PARTS_CATALOG || [];
 const i18n = window.CATALOG_I18N || { categories: {}, projects: {}, statuses: {}, parts: {} };
+const params = new URLSearchParams(location.search);
+const linkedPart = parts.find(part => part.id === params.get("part"));
 const state = {
-  language: "en",
+  part: linkedPart,
+  language: params.get("lang") === "pl" ? "pl" : "en",
   query: "",
-  category: new URLSearchParams(location.search).get("category") || "Wszystkie",
-  supplier: new URLSearchParams(location.search).get("supplier") || "Wszystkie sklepy",
-  project: new URLSearchParams(location.search).get("project") || "Wszystkie projekty",
-  status: new URLSearchParams(location.search).get("status") || "Wszystkie statusy"
+  category: params.get("category") || "Wszystkie",
+  supplier: params.get("supplier") || "Wszystkie sklepy",
+  project: params.get("project") || "Wszystkie projekty",
+  status: params.get("status") || "Wszystkie statusy"
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -21,7 +24,7 @@ const ui = {
     allStores: "Wszystkie sklepy", results: "wyników", elements: "elementów", inUse: "w użyciu", stores: "sklepy", incoming: "w drodze",
     project: "Projekt", price: "Cena zakupu", youtube: "Opis na YouTube", copied: "Skopiowano ✓", copyShort: "Kopiuj krótki opis",
     open: "Otwórz produkt", noPhoto: "Zdjęcie jeszcze nie dodane", knownVisible: "Widoczne — znane ceny", knownPrices: "znanych cen", search: "Szukaj: lidar, ESP32, audio…",
-    productLink: "Produkt ↗", searchLink: "Szukaj w sklepie ↗", searchProduct: "Szukaj w sklepie:",
+    productLink: "Zobacz w sklepie ↗", searchLink: "Szukaj w sklepie ↗", searchProduct: "Szukaj w sklepie:",
     searchLabel: "Szukaj części", clearLabel: "Wyczyść wyszukiwanie", projectLabel: "Filtruj według projektu", supplierLabel: "Filtruj według sklepu",
     statusLabel: "Filtruj według statusu", categoriesLabel: "Kategorie", languageLabel: "Zmień język na angielski",
     pageTitle: "Części do ESP32, Raspberry Pi i CNC | Marcin Stapowicz", pageDescription: "Części używane w projektach ESP32, robocie Kora i CNC: Raspberry Pi, ekrany, czujniki i zasilanie. Zdjęcia, uwagi o podłączeniu i błędach sprzętowych."
@@ -30,7 +33,7 @@ const ui = {
     allStores: "All stores", results: "results", elements: "components", inUse: "in use", stores: "stores", incoming: "in transit",
     project: "Project", price: "Purchase price", youtube: "YouTube copy", copied: "Copied ✓", copyShort: "Copy short description",
     open: "Open product", noPhoto: "Photo not added yet", knownVisible: "Visible — known prices", knownPrices: "known prices", search: "Search: lidar, ESP32, audio…",
-    productLink: "Product ↗", searchLink: "Search store ↗", searchProduct: "Search the store for:",
+    productLink: "View in store ↗", searchLink: "Search store ↗", searchProduct: "Search the store for:",
     searchLabel: "Search parts", clearLabel: "Clear search", projectLabel: "Filter by project", supplierLabel: "Filter by store",
     statusLabel: "Filter by status", categoriesLabel: "Categories", languageLabel: "Switch language to Polish",
     pageTitle: "Electronics Parts for ESP32, Raspberry Pi & CNC | Marcin", pageDescription: "Parts used in ESP32, Kora robotics and CNC projects: Raspberry Pi, displays, sensors and power modules, with wiring notes and common hardware mistakes."
@@ -91,10 +94,10 @@ function filteredParts() {
   return parts.filter((part) => {
     const english = i18n.parts[part.id] || {};
     const text = [part.name, part.short, part.spec, part.project, part.supplier, english.name, english.short, english.spec].join(" ").toLocaleLowerCase();
-    return (!query || text.includes(query)) &&
+    return (state.part ? part.id === state.part.id : !query || text.includes(query)) &&
       (state.category === "Wszystkie" || part.category === state.category) &&
       (state.supplier === "Wszystkie sklepy" || part.supplier === state.supplier) &&
-      (state.project === "Wszystkie projekty" || part.project === state.project) &&
+      (state.project === "Wszystkie projekty" || part.project === state.project || part.alsoFor === state.project) &&
       (state.status === "Wszystkie statusy" || part.status === state.status);
   });
 }
@@ -147,7 +150,7 @@ function renderCards() {
     const imageMarkup = imageSrc
       ? '<img src="' + escapeHtml(imageSrc) + '" alt="' + escapeHtml(view.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
       : '<div class="part-image-placeholder" role="img" aria-label="' + escapeHtml(ui[state.language].noPhoto + ": " + view.name) + '"><span>◇</span><small>' + escapeHtml(ui[state.language].noPhoto) + '</small></div>';
-    return '<article class="part-card">' +
+    return '<article class="part-card" data-part="' + escapeHtml(part.id) + '">' +
       '<div class="part-visual ' + escapeHtml(part.accent) + '">' +
         imageMarkup +
         '<span class="card-number">' + String(index + 1).padStart(2, "0") + '</span>' +
@@ -207,6 +210,11 @@ function translateStatic() {
 }
 
 function render() {
+  // A direct link selects one ID until the visitor edits or clears the search.
+  if (state.part) {
+    $("#search").value = viewPart(state.part).name;
+    $("#clearSearch").hidden = false;
+  }
   translateStatic();
   fillSelect("#projectFilter", projects, state.project, (value) => translate(i18n.projects, value));
   fillSelect("#supplierFilter", suppliers, state.supplier, (value) => value === "Wszystkie sklepy" && state.language === "en" ? ui.en.allStores : value);
@@ -222,8 +230,8 @@ function render() {
 render();
 
 $("#catalogLanguage").addEventListener("click", () => { state.language = state.language === "pl" ? "en" : "pl"; render(); });
-$("#search").addEventListener("input", (event) => { state.query = event.target.value; $("#clearSearch").hidden = !state.query; renderCards(); });
-$("#clearSearch").addEventListener("click", () => { state.query = ""; $("#search").value = ""; $("#clearSearch").hidden = true; renderCards(); });
+$("#search").addEventListener("input", (event) => { state.part = null; state.query = event.target.value; $("#clearSearch").hidden = !state.query; renderCards(); });
+$("#clearSearch").addEventListener("click", () => { state.part = null; state.query = ""; $("#search").value = ""; $("#clearSearch").hidden = true; renderCards(); });
 $("#projectFilter").addEventListener("change", (event) => { state.project = event.target.value; renderCards(); });
 $("#supplierFilter").addEventListener("change", (event) => { state.supplier = event.target.value; renderCards(); });
 $("#statusFilter").addEventListener("change", (event) => { state.status = event.target.value; renderCards(); });
