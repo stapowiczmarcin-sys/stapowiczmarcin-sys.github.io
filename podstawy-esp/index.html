@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102235">
+  <title>Podstawy ESP32 · Marcin Stapowicz</title>
+  <meta name="description" content="Pierwsze układy na ESP32. Dioda LED, przycisk, potencjometr, wyświetlacz OLED i buzzer piezo. Krótkie filmy i schematy połączeń do pobrania.">
+  <link rel="canonical" href="https://stapowiczmarcin-sys.github.io/podstawy-esp/">
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="play" viewBox="0 0 26 20"><rect x="0" y="1" width="26" height="18" rx="5" fill="#ed1633" stroke="none"/><path d="M10 6v8l7-4z" fill="#fff" stroke="#fff"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+  <header>
+    <div class="shell bar">
+      <a class="brand home" href="../"><b>M</b><span>Marcin / Maker Portfolio</span></a>
+      <a class="return home" href="../"><svg aria-hidden="true"><use href="#back"/></svg>Portfolio</a>
+      <select aria-label="Język / Language / Sprache" id="language">
+        <option value="pl">PL</option>
+        <option value="en">EN</option>
+        <option value="de">DE</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1 data-en="ESP32 Basics" data-de="ESP32-Grundlagen">Podstawy ESP32</h1>
+      <div class="board"><svg aria-hidden="true"><use href="#chip"/></svg>ESP32 DevKit <span>·</span> WROOM-32</div>
+    </div>
+    <nav aria-label="Lekcje" id="lessons">
+      <a href="#led">
+        <span class="cover led"></span><span class="name"><b>01</b><span data-en="LED" data-de="LED" data-mini="LED">Dioda LED</span></span>
+      </a>
+      <a href="#przycisk">
+        <span class="cover button"></span><span class="name"><b>02</b><span data-en="Button" data-de="Taster">Przycisk</span></span>
+      </a>
+      <a href="#potencjometr">
+        <span class="cover pot"></span><span class="name"><b>03</b><span data-en="Potentiometer" data-de="Potentiometer" data-mini="POT">Potencjometr</span></span>
+      </a>
+      <a href="#oled">
+        <span class="cover oled"></span><span class="name"><b>04</b><span>OLED</span></span>
+      </a>
+      <a href="#buzzer">
+        <span class="cover buzzer"></span><span class="name"><b>05</b><span data-en="Buzzer" data-de="Summer">Buzzer</span></span>
+      </a>
+    </nav>
+
+    <div id="chapters" aria-live="polite">
+      <article id="led">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 01 / 05</small>
+          <h2 data-en="Blink an LED" data-de="Eine LED blinkt">Migająca dioda LED</h2>
+          <p data-en="Make the LED blink once a second. If it stays dark, check the polarity." data-de="Lass die LED im Sekundentakt blinken. Bleibt sie dunkel, prüfe die Polung.">Zaprogramuj diodę tak, by migała raz na sekundę. Jeśli nie świeci, sprawdź polaryzację.</p>
+          <p class="wiring" data-en="Connect GPIO 25 through a 330 Ω resistor to the longer leg (anode). Connect the shorter leg (cathode) to GND." data-de="Verbinde GPIO 25 über einen 330-Ω-Widerstand mit dem längeren Bein (Anode). Das kürzere Bein (Kathode) kommt an GND.">Połącz GPIO 25 przez rezystor 330 Ω z dłuższą nóżką diody (anodą). Krótszą nóżkę (katodę) podłącz do GND.</p>
+          <p class="hint" data-en="The video description uses GPIO 2 and 220 Ω. For this diagram, set LED_PIN = 25 in the code." data-de="In der Videobeschreibung stehen GPIO 2 und 220 Ω. Setze für diesen Schaltplan LED_PIN = 25 im Code.">W opisie filmu jest wariant z GPIO 2 i 220 Ω. Dla tego schematu ustaw w kodzie LED_PIN = 25.</p>
+          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/AIeZXl07OZs">
+            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT40S">0:40</time><svg aria-hidden="true"><use href="#open"/></svg>
+          </a>
+        </div>
+        <figure><a class="diagram" href="assets/led.svg"><img src="assets/led.svg" width="600" height="259" alt="ESP32 · GPIO 25 → 330 Ω → LED (+) · LED (−) → GND"></a></figure>
+      </article>
+
+      <article id="przycisk">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 02 / 05</small>
+          <h2 data-en="Read a button press" data-de="Einen Tastendruck erkennen">Jak odczytać wciśnięcie?</h2>
+          <p data-en="Enable the internal pull-up resistor with INPUT_PULLUP. Pressing the button gives LOW and releasing it gives HIGH." data-de="Aktiviere den internen Pull-up-Widerstand mit INPUT_PULLUP. Beim Drücken liest du LOW, beim Loslassen HIGH.">Włącz wewnętrzny rezystor podciągający za pomocą INPUT_PULLUP. Wciśnięty przycisk daje stan LOW, a puszczony HIGH.</p>
+          <p class="wiring" data-en="Connect the button between GPIO 4 and GND without an external resistor. Use diagonally opposite legs on a four-pin switch." data-de="Verbinde den Taster ohne externen Widerstand mit GPIO 4 und GND. Bei vier Beinen nimm zwei diagonal gegenüberliegende.">Podłącz przycisk między GPIO 4 a GND bez zewnętrznego rezystora. Jeśli ma cztery nóżki, wybierz dwie po przekątnej.</p>
+          <p class="hint" data-en="If you also use the LED from lesson 1, change LED_PIN from 2 to 25 in the code from the video description." data-de="Mit der LED aus Lektion 1 ändere LED_PIN im Code der Videobeschreibung von 2 auf 25.">Jeśli używasz też diody z lekcji 1, w kodzie z opisu filmu zmień LED_PIN z 2 na 25.</p>
+          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/73bIahK7mvI">
+            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT38S">0:38</time><svg aria-hidden="true"><use href="#open"/></svg>
+          </a>
+        </div>
+        <figure><a class="diagram" href="assets/przycisk.svg"><img src="assets/przycisk.svg" width="600" height="259" alt="GPIO 4 (INPUT_PULLUP) → SW → GND · HIGH → LOW → HIGH"></a></figure>
+      </article>
+
+      <article id="potencjometr">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 03 / 05</small>
+          <h2 data-en="Potentiometer and PWM" data-de="Potentiometer und PWM">Potencjometr i PWM</h2>
+          <p data-en="Turn the knob to dim the LED. The ESP32 converts the ADC reading (0–4095) to a PWM duty value (0–255) using LEDC." data-de="Regle die Helligkeit der LED mit dem Drehknopf. Der ESP32 rechnet den ADC-Wert (0–4095) in einen PWM-Wert (0–255) für das LEDC-Modul um.">Pokrętłem regulujesz jasność diody. ESP32 przelicza odczyt ADC (0–4095) na wypełnienie sygnału PWM (0–255) w module LEDC.</p>
+          <p class="wiring" data-en="Wire the outer pins of the 10 kΩ potentiometer to 3V3 and GND, and the centre pin (wiper) to GPIO 34. Keep the LED on GPIO 25 with 330 Ω as in lesson 1." data-de="Verbinde die äußeren Pins des 10-kΩ-Potis mit 3V3 und GND, die Mitte (Schleifer) mit GPIO 34. Die LED bleibt wie in Lektion 1 mit 330 Ω an GPIO 25.">Skrajne nóżki potencjometru 10 kΩ połącz z 3V3 i GND, a środkową (suwak) z GPIO 34. LED zostaje na GPIO 25 z rezystorem 330 Ω, tak jak w lekcji 1.</p>
+          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/Q_xyOrvS_yw">
+            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT47S">0:47</time><svg aria-hidden="true"><use href="#open"/></svg>
+          </a>
+        </div>
+        <figure><a class="diagram" href="assets/potencjometr.svg"><img src="assets/potencjometr.svg" width="600" height="332" alt="10 kΩ · 3V3 / GPIO 34 / GND · GPIO 25 → 330 Ω → LED → GND"></a></figure>
+      </article>
+
+      <article id="oled">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 04 / 05</small>
+          <h2 data-en="Can you hit 50%?" data-de="Triffst du genau 50 %?">Trafisz w 50% na OLED?</h2>
+          <p data-en="Show the knob position as a percentage and a bar on a 128 × 64 SSD1306 display. Turn the knob until the bar stops halfway." data-de="Zeige die Stellung des Potis auf dem SSD1306 (128 × 64) als Prozentwert und Balken an. Drehe den Knopf, bis der Balken genau in der Mitte steht.">Pokaż położenie pokrętła jako procent i pasek na ekranie SSD1306 (128 × 64). Spróbuj zatrzymać pasek dokładnie w połowie.</p>
+          <p class="wiring" data-en="Keep the 10 kΩ potentiometer on GPIO 34. Connect VCC to 3V3, GND to GND, SDA to GPIO 21 and SCL to GPIO 22. The I²C address in the video is 0x3C." data-de="Das 10-kΩ-Poti bleibt an GPIO 34. Verbinde VCC mit 3V3, GND mit GND, SDA mit GPIO 21 und SCL mit GPIO 22. Die I²C-Adresse im Video ist 0x3C.">Zostaw potencjometr 10 kΩ na GPIO 34. Połącz VCC z 3V3, GND z GND, SDA z GPIO 21, a SCL z GPIO 22. Adres I²C w filmie to 0x3C.</p>
+          <a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/t_egqjk7kiE">
+            <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch on YouTube" data-de="Auf YouTube ansehen">Obejrzyj na YouTube</span><time datetime="PT45S">0:45</time><svg aria-hidden="true"><use href="#open"/></svg>
+          </a>
+        </div>
+        <figure><a class="diagram" href="assets/oled.svg"><img src="assets/oled.svg" width="600" height="322" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22"></a></figure>
+      </article>
+
+      <article id="buzzer">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 05 / 05</small>
+          <h2 data-en="Tune a piezo buzzer" data-de="Die Tonhöhe regeln">Zmień ton buzzera</h2>
+          <p data-en="Use the knob on GPIO 34 to set the frequency from 1000 to 3000 Hz. The higher the number on the OLED, the higher the pitch." data-de="Stelle am Poti an GPIO 34 die Frequenz von 1000 bis 3000 Hz ein. Je höher die Zahl auf dem OLED, desto höher der Ton.">Potencjometrem na GPIO 34 ustawiasz częstotliwość od 1000 do 3000 Hz. Im wyższa wartość na ekranie OLED, tym wyższy dźwięk.</p>
+          <p class="wiring" data-en="Keep the circuit from lesson 4. Remove any LED on GPIO 25. Connect the passive Murata PKM13EPYH4000-A0 piezo buzzer between GPIO 25 and GND in series with a 470 Ω resistor." data-de="Behalte die Schaltung aus Lektion 4 bei. Trenne ggf. die LED an GPIO 25. Schließe den passiven Piezo-Summer Murata PKM13EPYH4000-A0 mit einem 470-Ω-Widerstand in Reihe zwischen GPIO 25 und GND an.">Zostaw układ z lekcji 4. Odłącz LED, jeśli nadal jest na GPIO 25. Podłącz pasywny buzzer piezo Murata PKM13EPYH4000-A0 między GPIO 25 a GND, szeregowo z rezystorem 470 Ω.</p>
+          <span class="upcoming"><svg aria-hidden="true"><use href="#clock"/></svg><span data-en="Video coming soon" data-de="Video folgt in Kürze">Film w przygotowaniu</span></span>
+        </div>
+        <figure><a class="diagram" href="assets/buzzer.svg"><img src="assets/buzzer.svg" width="600" height="410" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22 · GPIO 25 → 470 Ω → PIEZO → GND"></a></figure>
+        <div class="copy placement">
+          <h3 data-en="Breadboard connections" data-de="Auf dem Steckbrett">Montaż na płytce stykowej</h3>
+          <ol>
+            <li data-en="Connect GPIO 25 to A10." data-de="Verbinde GPIO 25 mit A10.">Podłącz GPIO 25 do A10.</li>
+            <li data-en="Place the 470 Ω resistor between B10 and B15." data-de="Setze den 470-Ω-Widerstand in B10 und B15.">Włóż końce rezystora 470 Ω w B10 i B15.</li>
+            <li data-en="Insert the piezo pins into E15 and E17." data-de="Stecke die beiden Pins des Summers in E15 und E17.">Włóż nóżki piezo w E15 i E17.</li>
+            <li data-en="Connect A17 to GND." data-de="Verbinde A17 mit GND.">Połącz A17 z GND.</li>
+          </ol>
+        </div>
+        <figure data-pl="Buzzer na płytce" data-en="Buzzer layout" data-de="Piezo-Summer">
+          <a class="diagram" href="assets/plytka.svg"><img src="assets/plytka.svg" width="600" height="432" alt="GPIO 25 → A10 · 470 Ω B10–B15 · Murata PKM13EPYH4000-A0 E15–E17 · A17 → GND"></a>
+        </figure>
+      </article>
+    </div>
+    <aside><svg aria-hidden="true"><use href="#info"/></svg><span data-en="Disconnect power before rewiring. Match the pin labels on your board, as their physical positions may differ from the diagram." data-de="Trenne vor dem Umstecken die Stromversorgung. Orientiere dich an der Pin-Beschriftung deiner Platine. Die Anordnung der Pins kann vom Schaltbild abweichen.">Przed zmianą połączeń odłącz zasilanie. Kieruj się oznaczeniami pinów na płytce. Ich rozmieszczenie może różnić się od schematu.</span></aside>
+  </main>
+
+  <template id="figure-tools">
+    <figcaption>
+      <strong data-en="Wiring diagram" data-de="Schaltplan">Schemat połączeń</strong>
+      <a class="save" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Save SVG" data-de="SVG laden">Pobierz SVG</span></a>
+      <button class="zoom" type="button"><svg aria-hidden="true"><use href="#expand"/></svg><span data-en="Enlarge" data-de="Vergrößern">Powiększ</span></button>
+    </figcaption>
+  </template>
+  <dialog aria-labelledby="modal-heading">
+    <div class="modal-head">
+      <strong id="modal-heading"></strong>
+      <button type="button" class="dismiss"><svg aria-hidden="true"><use href="#close"/></svg><span data-en="Close" data-de="Schließen">Zamknij</span></button>
+    </div>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+</body>
+</html>

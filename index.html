@@ -946,6 +946,51 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://stapowiczmarcin-sys.github.io/#author", "name": "Marcin Stapowicz", "url": "https://stapowiczmarcin-sys.github.io/"}, {"@type": "WebSite", "@id": "https://stapowiczmarcin-sys.github.io/#website", "name": "Marcin / Maker Portfolio", "alternateName": "Marcin Stapowicz Maker Portfolio", "url": "https://stapowiczmarcin-sys.github.io/", "inLanguage": ["en", "pl"], "author": {"@id": "https://stapowiczmarcin-sys.github.io/#author"}}, {"@type": "WebPage", "@id": "https://stapowiczmarcin-sys.github.io/#page", "url": "https://stapowiczmarcin-sys.github.io/", "name": "Marcin Stapowicz | ESP32, Kora Robotics & DIY CNC", "description": "Explore Marcin Stapowicz’s DIY ESP32 projects, Kora robot and CNC builds. Free Arduino code, wiring diagrams, 3D enclosure files and parts.", "inLanguage": ["en", "pl"], "isPartOf": {"@id": "https://stapowiczmarcin-sys.github.io/#website"}, "author": {"@id": "https://stapowiczmarcin-sys.github.io/#author"}, "image": "https://stapowiczmarcin-sys.github.io/assets/kora/kora-portfolio-hero-2026-08.webp"}]}</script>
 <style>.rgb-lamp-showcase{margin:22px 0;padding:24px;border:1px solid var(--line);border-radius:24px;background:#000;text-align:center}.rgb-lamp-showcase img{width:100%;height:auto;max-height:720px;object-fit:contain}.rgb-lamp-showcase figcaption{max-width:700px;margin:18px auto;color:var(--muted)}</style><style>.quadruped-project-photo{margin:26px 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#101418}.quadruped-project-photo img{width:100%;height:auto;max-height:640px;object-fit:contain}.quadruped-project-photo figcaption{padding:16px 20px;color:#d6d7dc;font-size:.86rem}</style><link rel="stylesheet" href="assets/portfolio-readable.css?v=20261119-2">
+  <style>
+    /* Keep this series visible beside the mobile menu and below the desktop wordmark. */
+    .esp-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 8px 17px;
+      border-radius: 10px;
+      color: #102235;
+      background: #c9f478;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .esp-link:is(:hover, :focus-visible) { background: #102235; color: #c9f478; }
+    @media (min-width: 1081px) {
+      .portfolio-readable .topbar-inner {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 5px 24px;
+        padding-block: 6px;
+      }
+      .topbar-inner .nav-shell { grid-area: 1 / 2 / span 2; }
+      .topbar-inner .esp-link { grid-area: 2 / 1; }
+    }
+    @media (min-width: 1081px) and (max-width: 1220px) {
+      .portfolio-readable .site-nav a { padding-inline: 6px; font-size: 14px; }
+    }
+    @media (max-width: 1080px) {
+      .portfolio-readable .topbar-inner { gap: 10px; }
+      .esp-link { margin-left: auto; }
+      .topbar-inner .nav-menu-toggle { margin-left: 0; color: #102235; border-color: #8296a7; }
+    }
+    @media (max-width: 590px) {
+      .portfolio-readable .topbar-inner .brand span:last-child { display: none !important; }
+      .esp-link { padding-inline: 12px; font-size: 15px; margin-inline: auto; }
+    }
+    @media (max-width: 380px) {
+      .esp-link { padding-inline: 9px; font-size: 14px; }
+      .esp-link svg { display: none; }
+    }
+  </style>
 </head>
 <body class="portfolio-readable">
   <!-- professional-nav-2026-08-17 -->
@@ -954,6 +999,13 @@
       <a class="brand" href="#start" aria-label="Marcin — Maker Portfolio">
         <span class="brand-mark">M</span>
         <span>Marcin / Maker Portfolio</span>
+      </a>
+
+      <a class="esp-link" href="podstawy-esp/">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+        </svg>
+        <span data-pl="Podstawy ESP32" data-en="ESP32 Basics">Podstawy ESP32</span>
       </a>
 
       <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="siteNavPanel" aria-label="Open navigation">
@@ -1845,10 +1897,12 @@ https://ko-fi.com/marcinstapowicz
     const lampCode = document.getElementById('lampCode');
     const copyYoutubeDescriptionButton = document.getElementById('copyYoutubeDescription');
     const youtubeDescriptionTemplate = document.getElementById('youtubeDescriptionTemplate');
-    let language = 'en';
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let language = ['pl', 'en', 'de'].includes(requestedLanguage) ? requestedLanguage : 'en';
     let activeStackButton = stackButtons[0] || null;
 
     const deTranslations = window.PORTFOLIO_DE || {};
+    deTranslations['ESP32 Basics'] = 'ESP32-Grundlagen';
     Object.assign(deTranslations, {'Robotics. Electronics. Built in my workshop.':'Robotik. Elektronik. Aus meiner Werkstatt.','Explore all projects':'Alle Projekte ansehen','Projects':'Projekte'});
 
     function translated(enText, plText) {
@@ -1878,6 +1932,7 @@ https://ko-fi.com/marcinstapowicz
         element.textContent = translated(element.dataset.en, element.dataset.pl);
       });
       languageSelect.value = language;
+      document.querySelector('.esp-link').href = 'podstawy-esp/?lang=' + language;
       document.title = language === 'pl'
         ? 'Marcin Stapowicz | ESP32, robot Kora i projekty CNC'
         : language === 'de'

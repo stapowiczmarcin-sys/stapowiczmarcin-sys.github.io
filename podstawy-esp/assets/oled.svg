@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 322" width="1200" height="644" font-family="Arial, Helvetica, sans-serif" font-weight="bold" stroke-linecap="round" stroke-linejoin="round">
+<title>ESP32 · 10 kΩ + OLED SSD1306</title>
+<defs>
+<linearGradient id="steel" x2="1" y2=".6"><stop stop-color="#f8fcff"/><stop offset=".5" stop-color="#c1ced7"/><stop offset="1" stop-color="#f5f8fc"/></linearGradient>
+<linearGradient id="bulb"><stop stop-color="#e42920"/><stop offset=".42" stop-color="#ff7364"/><stop offset=".8" stop-color="#fa342f"/><stop offset="1" stop-color="#c62016"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="600" height="322" rx="0" fill="#f5f8fc" stroke="none" stroke-width="2"/>
+<rect x="10" y="9" width="179" height="304" rx="15" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="24" cy="27" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="46" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="65" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="84" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="103" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="122" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="141" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="160" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="179" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="198" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="217" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="236" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="255" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="274" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="293" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<rect x="39" y="75" width="37" height="172" rx="4" fill="#25455c" stroke="none" stroke-width="2"/>
+<path d="M47 107v-22h7v16h7v-16h7v22" stroke="#edc67f" stroke-width="3" fill="none"/>
+<rect x="39" y="113" width="37" height="110" rx="4" fill="url(#steel)" stroke="none" stroke-width="2"/>
+<g transform="translate(0 168) rotate(-90 58 0)"><text x="58" y="7" font-size="21" fill="#152e44" text-anchor="middle">ESP32</text>
+</g>
+<rect x="46" y="231" width="23" height="11" rx="2" fill="#90a4b4" stroke="none" stroke-width="2"/>
+<path d="M181 30H446" stroke="#dc383c" stroke-width="6" fill="none"/>
+<text x="166" y="37" font-size="21" fill="#ffffff" text-anchor="end">3V3</text>
+<circle cx="189" cy="30" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="30" r="6" fill="#dc383c" stroke="none" stroke-width="2"/>
+<rect x="405" y="24" width="42" height="12" rx="4" fill="url(#steel)" stroke="#152e44" stroke-width="2"/>
+<circle cx="413" cy="30" r="4" fill="#dc383c" stroke="none" stroke-width="2"/>
+<path d="M181 76H446" stroke="#007b5d" stroke-width="6" fill="none"/>
+<text x="166" y="83" font-size="21" fill="#ffffff" text-anchor="end">GPIO 34</text>
+<circle cx="189" cy="76" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="76" r="6" fill="#007b5d" stroke="none" stroke-width="2"/>
+<rect x="405" y="70" width="42" height="12" rx="4" fill="url(#steel)" stroke="#152e44" stroke-width="2"/>
+<circle cx="413" cy="76" r="4" fill="#007b5d" stroke="none" stroke-width="2"/>
+<path d="M181 122H446" stroke="#415468" stroke-width="6" fill="none"/>
+<text x="166" y="129" font-size="21" fill="#ffffff" text-anchor="end">GND</text>
+<circle cx="189" cy="122" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="122" r="6" fill="#415468" stroke="none" stroke-width="2"/>
+<rect x="405" y="116" width="42" height="12" rx="4" fill="url(#steel)" stroke="#152e44" stroke-width="2"/>
+<circle cx="413" cy="122" r="4" fill="#415468" stroke="none" stroke-width="2"/>
+<text x="294" y="59" font-size="20" fill="#152e44" text-anchor="middle">10 kΩ</text>
+<text x="294" y="106" font-size="18" fill="#007b5d" text-anchor="middle">ADC</text>
+<rect x="436" y="18" width="54" height="116" rx="10" fill="#b06a38" stroke="#6d4023" stroke-width="2"/>
+<circle cx="499" cy="76" r="55" fill="url(#steel)" stroke="#152e44" stroke-width="3"/>
+<circle cx="499" cy="76" r="47" fill="#ffffff" stroke="#6e8799" stroke-width="2"/>
+<circle cx="499" cy="76" r="38" fill="#4a6276" stroke="#152e44" stroke-width="3"/>
+<path d="M530.0 76.0l5.0 0.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M528.5 85.6l4.8 1.5" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M524.1 94.2l4.0 2.9" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M517.2 101.1l2.9 4.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M508.6 105.5l1.5 4.8" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M499.0 107.0l0.0 5.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M489.4 105.5l-1.5 4.8" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M480.8 101.1l-2.9 4.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M473.9 94.2l-4.0 2.9" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M469.5 85.6l-4.8 1.5" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M468.0 76.0l-5.0 0.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M469.5 66.4l-4.8 -1.5" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M473.9 57.8l-4.0 -2.9" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M480.8 50.9l-2.9 -4.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M489.4 46.5l-1.5 -4.8" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M499.0 45.0l-0.0 -5.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M508.6 46.5l1.5 -4.8" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M517.2 50.9l2.9 -4.0" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M524.1 57.8l4.0 -2.9" stroke="#98aabb" stroke-width="2" fill="none"/>
+<path d="M528.5 66.4l4.8 -1.5" stroke="#98aabb" stroke-width="2" fill="none"/>
+<circle cx="499" cy="76" r="29" fill="url(#steel)" stroke="#152e44" stroke-width="2"/>
+<path d="M485 90l28 -28" stroke="#152e44" stroke-width="7" fill="none"/>
+<rect x="367" y="148" width="220" height="156" rx="11" fill="#194e83" stroke="#152e44" stroke-width="2"/>
+<rect x="446" y="160" width="131" height="132" rx="5" fill="#081d34" stroke="#91aec7" stroke-width="1.4"/>
+<text x="512" y="226" font-size="34" fill="#c7faff" text-anchor="middle">50%</text>
+<rect x="462" y="243" width="99" height="13" rx="2" fill="none" stroke="#a5efff" stroke-width="2"/>
+<rect x="465" y="246" width="46" height="7" rx="0" fill="#a5efff" stroke="none" stroke-width="2"/>
+<path d="M181 166H367" stroke="#415468" stroke-width="6" fill="none"/>
+<text x="166" y="173" font-size="21" fill="#ffffff" text-anchor="end">GND</text>
+<circle cx="189" cy="166" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="166" r="6" fill="#415468" stroke="none" stroke-width="2"/>
+<circle cx="367" cy="166" r="8" fill="#ffffff" stroke="#152e44" stroke-width="2"/>
+<circle cx="367" cy="166" r="4.5" fill="#415468" stroke="none" stroke-width="2"/>
+<text x="409" y="173" font-size="19" fill="#ffffff" text-anchor="middle">GND</text>
+<path d="M181 206H367" stroke="#dc383c" stroke-width="6" fill="none"/>
+<text x="166" y="213" font-size="21" fill="#ffffff" text-anchor="end">3V3</text>
+<circle cx="189" cy="206" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="206" r="6" fill="#dc383c" stroke="none" stroke-width="2"/>
+<circle cx="367" cy="206" r="8" fill="#ffffff" stroke="#152e44" stroke-width="2"/>
+<circle cx="367" cy="206" r="4.5" fill="#dc383c" stroke="none" stroke-width="2"/>
+<text x="409" y="213" font-size="19" fill="#ffffff" text-anchor="middle">VCC</text>
+<path d="M181 246H367" stroke="#8054bf" stroke-width="6" fill="none"/>
+<text x="166" y="253" font-size="21" fill="#ffffff" text-anchor="end">GPIO 22</text>
+<circle cx="189" cy="246" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="246" r="6" fill="#8054bf" stroke="none" stroke-width="2"/>
+<circle cx="367" cy="246" r="8" fill="#ffffff" stroke="#152e44" stroke-width="2"/>
+<circle cx="367" cy="246" r="4.5" fill="#8054bf" stroke="none" stroke-width="2"/>
+<text x="409" y="253" font-size="19" fill="#ffffff" text-anchor="middle">SCL</text>
+<path d="M181 286H367" stroke="#0076ce" stroke-width="6" fill="none"/>
+<text x="166" y="293" font-size="21" fill="#ffffff" text-anchor="end">GPIO 21</text>
+<circle cx="189" cy="286" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="286" r="6" fill="#0076ce" stroke="none" stroke-width="2"/>
+<circle cx="367" cy="286" r="8" fill="#ffffff" stroke="#152e44" stroke-width="2"/>
+<circle cx="367" cy="286" r="4.5" fill="#0076ce" stroke="none" stroke-width="2"/>
+<text x="409" y="293" font-size="19" fill="#ffffff" text-anchor="middle">SDA</text>
+<text x="273" y="233" font-size="19" fill="#152e44" text-anchor="middle">I²C</text>
+</svg>

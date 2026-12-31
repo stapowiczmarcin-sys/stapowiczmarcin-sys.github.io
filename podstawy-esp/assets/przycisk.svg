@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 259" width="1200" height="518" font-family="Arial, Helvetica, sans-serif" font-weight="bold" stroke-linecap="round" stroke-linejoin="round">
+<title>ESP32 · INPUT_PULLUP</title>
+<defs>
+<linearGradient id="steel" x2="1" y2=".6"><stop stop-color="#f8fcff"/><stop offset=".5" stop-color="#c1ced7"/><stop offset="1" stop-color="#f5f8fc"/></linearGradient>
+<linearGradient id="bulb"><stop stop-color="#e42920"/><stop offset=".42" stop-color="#ff7364"/><stop offset=".8" stop-color="#fa342f"/><stop offset="1" stop-color="#c62016"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="600" height="259" rx="0" fill="#f5f8fc" stroke="none" stroke-width="2"/>
+<rect x="10" y="9" width="179" height="241" rx="15" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="24" cy="27" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="46" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="65" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="84" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="103" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="122" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="141" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="160" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="179" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="198" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="217" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<circle cx="24" cy="236" r="4" fill="#102233" stroke="#eac472" stroke-width="2.4"/>
+<rect x="39" y="43.5" width="37" height="172" rx="4" fill="#25455c" stroke="none" stroke-width="2"/>
+<path d="M47 75.5v-22h7v16h7v-16h7v22" stroke="#edc67f" stroke-width="3" fill="none"/>
+<rect x="39" y="81.5" width="37" height="110" rx="4" fill="url(#steel)" stroke="none" stroke-width="2"/>
+<g transform="translate(0 136.5) rotate(-90 58 0)"><text x="58" y="7" font-size="21" fill="#152e44" text-anchor="middle">ESP32</text>
+</g>
+<rect x="46" y="199.5" width="23" height="11" rx="2" fill="#90a4b4" stroke="none" stroke-width="2"/>
+<path d="M181 60H445" stroke="#007b5d" stroke-width="6" fill="none"/>
+<text x="166" y="67" font-size="21" fill="#ffffff" text-anchor="end">GPIO 4</text>
+<circle cx="189" cy="60" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="60" r="6" fill="#007b5d" stroke="none" stroke-width="2"/>
+<path d="M181 146H530q11 0 11 -11v-3q0 -10 -10 -10h-10" stroke="#415468" stroke-width="6" fill="none"/>
+<text x="166" y="153" font-size="21" fill="#ffffff" text-anchor="end">GND</text>
+<circle cx="189" cy="146" r="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<circle cx="189" cy="146" r="6" fill="#415468" stroke="none" stroke-width="2"/>
+<text x="310" y="98" font-size="19" fill="#152e44" text-anchor="middle">INPUT_PULLUP</text>
+<rect x="423" y="54" width="106" height="12" rx="3" fill="#b1bfc9" stroke="#152e44" stroke-width="2"/>
+<rect x="423" y="116" width="106" height="12" rx="3" fill="#b1bfc9" stroke="#152e44" stroke-width="2"/>
+<rect x="435" y="46" width="82" height="90" rx="9" fill="#354554" stroke="#152e44" stroke-width="2"/>
+<rect x="437" y="47" width="78" height="82" rx="8" fill="url(#steel)" stroke="#152e44" stroke-width="2"/>
+<circle cx="447" cy="57" r="4.5" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="447" cy="119" r="4.5" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="505" cy="57" r="4.5" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="505" cy="119" r="4.5" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="476" cy="88" r="26" fill="#152e44" stroke="none" stroke-width="2"/>
+<circle cx="476" cy="87" r="21" fill="#d58c0e" stroke="none" stroke-width="2"/>
+<circle cx="476" cy="83" r="20" fill="#ffcb32" stroke="none" stroke-width="2"/>
+<path d="M463 78q3 -8 12 -9" stroke="#ffeda3" stroke-width="3" fill="none"/>
+<path d="M226 196h120v36h100v-36h110" stroke="#007b5d" stroke-width="4" fill="none"/>
+<text x="281" y="185" font-size="18" fill="#152e44" text-anchor="middle">HIGH</text>
+<text x="395" y="217" font-size="18" fill="#152e44" text-anchor="middle">LOW</text>
+<text x="498" y="185" font-size="18" fill="#152e44" text-anchor="middle">HIGH</text>
+</svg>
