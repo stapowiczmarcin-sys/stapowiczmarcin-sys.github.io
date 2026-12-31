@@ -1006,8 +1006,7 @@
       white-space: nowrap;
     }
     .esp-link:is(:hover, :focus-visible) { background: #102235; color: #c9f478; }
-    .nav-menu-toggle { background: #c9f478; color: #102235; border-color: #c9f478; }
-    .nav-menu-toggle:is(:hover, :focus-visible) { background: #102235; color: #c9f478; border-color: #102235; }
+    .nav-menu-toggle, .nav-menu-toggle:is(:hover, :focus-visible, :active), .nav-menu-toggle[aria-expanded="true"] { background: #c9f478 !important; color: #102235 !important; border-color: #c9f478 !important; }
     @media (min-width: 1081px) {
       .portfolio-readable .topbar-inner {
         display: grid;
