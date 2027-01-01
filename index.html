@@ -1035,8 +1035,14 @@
     }
     .language-picker-top { display: none; }
     @media (max-width: 1080px) {
-      .language-picker-top { display: inline-flex; margin-left: 8px; }
+      .language-picker-top { display: inline-flex; margin-left: 8px; flex: 0 0 auto; }
       #siteNavPanel .language-picker { display: none; }
+      .portfolio-readable .topbar-inner { flex-wrap: wrap; }
+    }
+    @media (max-width: 590px) {
+      .language-picker-top { margin-left: 6px; padding: 0 6px 0 8px; min-height: 38px; }
+      .language-picker-top .language-globe { display: none; }
+      .topbar-inner .nav-menu-toggle { padding-inline: 10px; }
     }
   </style>
 </head>
