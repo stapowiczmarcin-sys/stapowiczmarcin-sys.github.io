@@ -34,7 +34,6 @@
 #define PIN_BUTTON  27
 #define PIN_IR      32
 
-#define BUZZER_CH   0
 #define BUZZER_RES  8
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -70,9 +69,9 @@ int clickWindow() {
 }
 
 void beep(int freq, int ms) {
-  ledcWriteTone(BUZZER_CH, freq);
+  ledcWriteTone(PIN_BUZZER, freq);
   delay(ms);
-  ledcWriteTone(BUZZER_CH, 0);
+  ledcWriteTone(PIN_BUZZER, 0);
 }
 
 void drawEyes(bool leftClosed, bool rightClosed) {
@@ -118,10 +117,10 @@ void drawText(const char* l1, const char* l2) {
 void alarm() {
   state = ALARM;
   for (int i = 0; i < 6; i++) {
-    ledcWriteTone(BUZZER_CH, (i % 2) ? 1400 : 900);
+    ledcWriteTone(PIN_BUZZER, (i % 2) ? 1400 : 900);
     delay(120);
   }
-  ledcWriteTone(BUZZER_CH, 0);
+  ledcWriteTone(PIN_BUZZER, 0);
   if (score > best) {
     best = score;
     prefs.putInt("best", best);
@@ -174,8 +173,7 @@ void setup() {
   Serial.begin(115200);
   analogReadResolution(12);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
-  ledcSetup(BUZZER_CH, 2000, BUZZER_RES);
-  ledcAttachPin(PIN_BUZZER, BUZZER_CH);
+  ledcAttach(PIN_BUZZER, 2000, BUZZER_RES);
   IrReceiver.begin(PIN_IR);
   prefs.begin("oko-ciastka", false);
   best = prefs.getInt("best", 0);

@@ -28,7 +28,6 @@
 #define PIN_BUTTON  27
 #define PIN_IR      32
 
-#define BUZZER_CH   0
 #define BUZZER_RES  8
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -80,8 +79,7 @@ void setup() {
   Serial.begin(115200);
   analogReadResolution(12);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
-  ledcSetup(BUZZER_CH, 2000, BUZZER_RES);
-  ledcAttachPin(PIN_BUZZER, BUZZER_CH);
+  ledcAttach(PIN_BUZZER, 2000, BUZZER_RES);
 
   IrReceiver.begin(PIN_IR);
 
@@ -109,7 +107,7 @@ void loop() {
         muted = !muted;
       }
       if (muted) {
-        ledcWriteTone(BUZZER_CH, 0);
+        ledcWriteTone(PIN_BUZZER, 0);
         showMute();
       } else {
         lastFreq = -1;             // odswiez ekran i ton
@@ -129,7 +127,7 @@ void loop() {
     muted = !muted;
     btnArmed = false;
     if (muted) {
-      ledcWriteTone(BUZZER_CH, 0);
+      ledcWriteTone(PIN_BUZZER, 0);
       showMute();
     } else {
       lastFreq = -1;
@@ -143,7 +141,7 @@ void loop() {
   if (!muted) {
     int f = readFreq();
     if (f != lastFreq) {
-      ledcWriteTone(BUZZER_CH, f);
+      ledcWriteTone(PIN_BUZZER, f);
       showFreq(f);
       lastFreq = f;
     }
