@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102235">
   <title>Podstawy ESP32 · Marcin Stapowicz</title>
-  <meta name="description" content="Pięć ćwiczeń z ESP32. Listy części z ilościami, schematy połączeń, filmy, programy .ino i instrukcje wgrywania w Arduino IDE.">
+  <meta name="description" content="Sześć ćwiczeń z ESP32. Listy części z ilościami, schematy połączeń, filmy, programy .ino i instrukcje wgrywania w Arduino IDE.">
   <link rel="canonical" href="https://stapowiczmarcin-sys.github.io/podstawy-esp/">
-  <link rel="stylesheet" href="course.css?v=3">
-  <script src="course.js?v=3" defer></script>
+  <link rel="stylesheet" href="course.css?v=4">
+  <script src="course.js?v=4" defer></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -58,12 +58,15 @@
       <a href="#buzzer">
         <span class="cover buzzer"></span><span class="name"><b>05</b><span data-en="Buzzer" data-de="Summer">Buzzer</span></span>
       </a>
+      <a href="#mute">
+        <span class="cover mute"></span><span class="name"><b>06</b><span data-en="Mute" data-de="Stumm">Mute</span></span>
+      </a>
     </nav>
 
     <div id="chapters" aria-live="polite">
       <article id="led">
         <div class="copy">
-          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 01 / 05</small>
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 01 / 06</small>
           <h2 data-en="Blink an LED" data-de="Eine LED blinkt">Migająca dioda LED</h2>
           <p data-en="Make the LED blink once a second. If it stays dark, check the polarity." data-de="Lass die LED im Sekundentakt blinken. Bleibt sie dunkel, prüfe die Polung.">Zaprogramuj diodę tak, by migała raz na sekundę. Jeśli nie świeci, sprawdź polaryzację.</p>
           <p class="wiring" data-en="Connect GPIO 25 through a 330 Ω resistor to the longer leg (anode). Connect the shorter leg (cathode) to GND." data-de="Verbinde GPIO 25 über einen 330-Ω-Widerstand mit dem längeren Bein (Anode). Das kürzere Bein (Kathode) kommt an GND.">Połącz GPIO 25 przez rezystor 330 Ω z dłuższą nóżką diody (anodą). Krótszą nóżkę (katodę) podłącz do GND.</p>
@@ -85,7 +88,7 @@
 
       <article id="przycisk">
         <div class="copy">
-          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 02 / 05</small>
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 02 / 06</small>
           <h2 data-en="Read a button press" data-de="Einen Tastendruck erkennen">Jak odczytać wciśnięcie?</h2>
           <p data-en="Enable the internal pull-up resistor with INPUT_PULLUP. Pressing the button gives LOW and releasing it gives HIGH." data-de="Aktiviere den internen Pull-up-Widerstand mit INPUT_PULLUP. Beim Drücken liest du LOW, beim Loslassen HIGH.">Włącz wewnętrzny rezystor podciągający za pomocą INPUT_PULLUP. Wciśnięty przycisk daje stan LOW, a puszczony HIGH.</p>
           <p class="wiring" data-en="Connect the button between GPIO 4 and GND without an external resistor. Use diagonally opposite legs on a four-pin switch." data-de="Verbinde den Taster ohne externen Widerstand mit GPIO 4 und GND. Bei vier Beinen nimm zwei diagonal gegenüberliegende.">Podłącz przycisk między GPIO 4 a GND bez zewnętrznego rezystora. Jeśli ma cztery nóżki, wybierz dwie po przekątnej.</p>
@@ -107,7 +110,7 @@
 
       <article id="potencjometr">
         <div class="copy">
-          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 03 / 05</small>
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 03 / 06</small>
           <h2 data-en="Potentiometer and PWM" data-de="Potentiometer und PWM">Potencjometr i PWM</h2>
           <p data-en="Turn the knob to dim the LED. The ESP32 converts the ADC reading (0–4095) to a PWM duty value (0–255) using LEDC." data-de="Regle die Helligkeit der LED mit dem Drehknopf. Der ESP32 rechnet den ADC-Wert (0–4095) in einen PWM-Wert (0–255) für das LEDC-Modul um.">Pokrętłem regulujesz jasność diody. ESP32 przelicza odczyt ADC (0–4095) na wypełnienie sygnału PWM (0–255) w module LEDC.</p>
           <p class="wiring" data-en="Wire the outer pins of the 10 kΩ potentiometer to 3V3 and GND, and the centre pin (wiper) to GPIO 34. Keep the LED on GPIO 25 with 330 Ω as in lesson 1." data-de="Verbinde die äußeren Pins des 10-kΩ-Potis mit 3V3 und GND, die Mitte (Schleifer) mit GPIO 34. Die LED bleibt wie in Lektion 1 mit 330 Ω an GPIO 25.">Skrajne nóżki potencjometru 10 kΩ połącz z 3V3 i GND, a środkową (suwak) z GPIO 34. LED zostaje na GPIO 25 z rezystorem 330 Ω, tak jak w lekcji 1.</p>
@@ -128,7 +131,7 @@
 
       <article id="oled">
         <div class="copy">
-          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 04 / 05</small>
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 04 / 06</small>
           <h2 data-en="Can you hit 50%?" data-de="Triffst du genau 50 %?">Trafisz w 50% na OLED?</h2>
           <p data-en="Show the knob position as a percentage and a bar on a 128 × 64 SSD1306 display. Turn the knob until the bar stops halfway." data-de="Zeige die Stellung des Potis auf dem SSD1306 (128 × 64) als Prozentwert und Balken an. Drehe den Knopf, bis der Balken genau in der Mitte steht.">Pokaż położenie pokrętła jako procent i pasek na ekranie SSD1306 (128 × 64). Spróbuj zatrzymać pasek dokładnie w połowie.</p>
           <p class="wiring" data-en="Keep the 10 kΩ potentiometer on GPIO 34. Connect VCC to 3V3, GND to GND, SDA to GPIO 21 and SCL to GPIO 22. The I²C address in the video is 0x3C." data-de="Das 10-kΩ-Poti bleibt an GPIO 34. Verbinde VCC mit 3V3, GND mit GND, SDA mit GPIO 21 und SCL mit GPIO 22. Die I²C-Adresse im Video ist 0x3C.">Zostaw potencjometr 10 kΩ na GPIO 34. Połącz VCC z 3V3, GND z GND, SDA z GPIO 21, a SCL z GPIO 22. Adres I²C w filmie to 0x3C.</p>
@@ -149,7 +152,7 @@
 
       <article id="buzzer">
         <div class="copy">
-          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 05 / 05</small>
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 05 / 06</small>
           <h2 data-en="Tune a piezo buzzer" data-de="Die Tonhöhe regeln">Zmień ton buzzera</h2>
           <p data-en="Use the knob on GPIO 34 to set the frequency from 1000 to 3000 Hz. The higher the number on the OLED, the higher the pitch." data-de="Stelle am Poti an GPIO 34 die Frequenz von 1000 bis 3000 Hz ein. Je höher die Zahl auf dem OLED, desto höher der Ton.">Potencjometrem na GPIO 34 ustawiasz częstotliwość od 1000 do 3000 Hz. Im wyższa wartość na ekranie OLED, tym wyższy dźwięk.</p>
           <p class="wiring" data-en="Keep the circuit from lesson 4. Remove any LED on GPIO 25. Connect the passive Murata PKM13EPYH4000-A0 piezo buzzer between GPIO 25 and GND in series with a 470 Ω resistor." data-de="Behalte die Schaltung aus Lektion 4 bei. Trenne ggf. die LED an GPIO 25. Schließe den passiven Piezo-Summer Murata PKM13EPYH4000-A0 mit einem 470-Ω-Widerstand in Reihe zwischen GPIO 25 und GND an.">Zostaw układ z lekcji 4. Odłącz LED, jeśli nadal jest na GPIO 25. Podłącz pasywny buzzer piezo Murata PKM13EPYH4000-A0 między GPIO 25 a GND, szeregowo z rezystorem 470 Ω.</p>
@@ -179,11 +182,40 @@
           <p class="fix" data-en="No sound? Check for a passive piezo and a 470 Ω resistor on GPIO 25. If the OLED stays blank, check OLED_ADDR and the messages in Serial Monitor at 115200 baud." data-de="Kein Ton? Prüfe den passiven Piezo-Summer und den 470-Ω-Widerstand an GPIO 25. Bei leerem Display prüfe OLED_ADDR und die Meldungen im seriellen Monitor mit 115200 Baud.">Brak dźwięku? Użyj pasywnego piezo i sprawdź rezystor 470 Ω na GPIO 25. Jeśli OLED nie odpowiada, program nie włączy dźwięku. Sprawdź adres OLED_ADDR i komunikaty w Monitorze portu szeregowego przy 115200 baud.</p>
         </section>
       </article>
+      <article id="mute">
+        <div class="copy">
+          <small><span data-en="Lesson" data-de="Lektion">Lekcja</span> 06 / 06</small>
+          <h2 data-en="The silence button: MUTE" data-de="Die Stumm-Taste: MUTE">Przycisk ciszy: MUTE</h2>
+          <p data-en="Add one momentary button to the lesson 5 circuit. One press silences the buzzer, the next brings the sound back — and the OLED shows MUTE." data-de="Ergänze die Schaltung aus Lektion 5 um einen Taster. Ein Druck schaltet den Summer stumm, der nächste bringt den Ton zurück — und das OLED zeigt MUTE.">Do układu z lekcji 5 dokładamy jeden przycisk chwilowy. Jedno wciśnięcie wycisza buzzer, drugie przywraca dźwięk — a ekran OLED pokazuje MUTE.</p>
+          <p class="wiring" data-en="Keep the lesson 5 circuit. Fit the button diagonally: one leg to GPIO 27 (A23 on the breadboard), the opposite leg to GND (J25). No resistor — the code enables INPUT_PULLUP. The sketch waits 30 ms after each change (debounce) and toggles only on the falling edge 1 → 0." data-de="Behalte die Schaltung aus Lektion 5. Stecke den Taster diagonal: ein Bein an GPIO 27 (A23 auf dem Steckbrett), das gegenüberliegende an GND (J25). Kein Widerstand — der Code aktiviert INPUT_PULLUP. Der Sketch wartet nach jeder Änderung 30 ms (Entprellung) und schaltet nur an der fallenden Flanke 1 → 0.">Zostaw układ z lekcji 5. Przycisk wpnij po przekątnej: jedną nóżkę połącz z GPIO 27 (na płytce: A23), przeciwną z GND (J25). Bez rezystora — w kodzie włączamy INPUT_PULLUP. Program odczekuje 30 ms po zmianie stanu (debounce) i przełącza tylko przy zboczu opadającym 1 → 0.</p>
+          <div class="lesson-actions">
+            <a class="jump" href="#kod-mute"><svg aria-hidden="true"><use href="#code"/></svg><span data-en="Code &amp; upload" data-de="Code &amp; Upload">Kod i wgrywanie</span></a>
+            <a class="film" target="_blank" rel="noopener" href="https://youtube.com/shorts/jareYp2HXvE">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>YouTube</span><time datetime="PT46S">0:46</time>
+            </a>
+          </div>
+        </div>
+        <figure><a class="diagram" href="assets/mute.svg"><img src="assets/mute.svg" width="600" height="500" alt="10 kΩ · 3V3 / GPIO 34 / GND · OLED VCC → 3V3 · GND → GND · SDA → GPIO 21 · SCL → GPIO 22 · GPIO 25 → 470 Ω → PIEZO → GND · GPIO 27 → PRZYCISK → GND"></a></figure>
+        <div class="copy placement">
+          <h3 data-en="Breadboard connections" data-de="Auf dem Steckbrett">Montaż na płytce stykowej</h3>
+          <ol>
+            <li data-en="Connect GPIO 27 to A23." data-de="Verbinde GPIO 27 mit A23.">Podłącz GPIO 27 do A23.</li>
+            <li data-en="Fit the button diagonally: legs in E23 and F25." data-de="Stecke den Taster diagonal: Beine in E23 und F25.">Wepnij przycisk po przekątnej: nóżki w E23 i F25.</li>
+            <li data-en="Connect J25 to the GND row with a male–male jumper." data-de="Verbinde J25 per Stift–Stift-Kabel mit der GND-Reihe.">Przewodem męsko–męskim połącz J25 z rzędem GND.</li>
+            <li data-en="Add no resistor — the INPUT_PULLUP pull-up is in the code." data-de="Kein Widerstand nötig — der Pull-up INPUT_PULLUP steht im Code.">Nie dodawaj rezystora — podciąganie INPUT_PULLUP jest w kodzie.</li>
+          </ol>
+        </div>
+        <section class="program" id="kod-mute" tabindex="-1">
+          <a class="ino" href="kod/Mute_06/Mute_06.ino" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ino" data-de=".ino laden">Pobierz .ino</span></a>
+          <p class="result" data-en="The buzzer sounds and the knob sets the pitch from 100 to 5000 Hz. Press the button: the sound stops and the OLED shows MUTE. Press again — the sound returns. Holding the button down does not toggle it over and over." data-de="Der Summer tönt und der Knopf regelt die Tonhöhe von 100 bis 5000 Hz. Drücke den Taster: der Ton stoppt und das OLED zeigt MUTE. Noch einmal drücken — der Ton ist zurück. Gedrückt halten schaltet nicht wiederholt um.">Buzzer gra, a gałka zmienia ton od 100 do 5000 Hz. Wciśnij przycisk: dźwięk znika, a OLED pokazuje MUTE. Wciśnij drugi raz — dźwięk wraca. Przytrzymanie przycisku nie przełącza w kółko.</p>
+          <p class="fix" data-en="Toggles by itself or several times? Check the button legs are diagonal (E23 and F25) and that the code has pinMode(27, INPUT_PULLUP). No reaction at all? Check the GPIO 27 wire in A23 and the ground in J25." data-de="Schaltet es von selbst oder mehrfach um? Prüfe, ob die Tasterbeine diagonal stecken (E23 und F25) und ob im Code pinMode(27, INPUT_PULLUP) steht. Gar keine Reaktion? Prüfe das Kabel GPIO 27 in A23 und die Masse in J25.">Przełącza się samo albo kilka razy? Sprawdź, czy nóżki przycisku są po przekątnej (E23 i F25) i czy w kodzie jest pinMode(27, INPUT_PULLUP). Brak reakcji? Sprawdź przewód GPIO 27 w A23 i masę w J25.</p>
+        </section>
+      </article>
     </div>
     <div class="pack">
       <div>
         <h3 data-en="All five lessons" data-de="Alle fünf Lektionen">Wszystkie lekcje w jednej paczce</h3>
-        <p data-en="Five Arduino sketches, parts lists, six diagrams and setup instructions. Extract the ZIP and open the .ino file for your lesson." data-de="Fünf Programme, Teilelisten, sechs Schaltbilder und eine Anleitung. Entpacke die ZIP-Datei und öffne die .ino-Datei der gewünschten Lektion.">Pięć programów, listy części, sześć schematów i instrukcja. Rozpakuj ZIP i otwórz w Arduino IDE plik .ino z folderu wybranej lekcji.</p>
+        <p data-en="Six Arduino sketches, parts lists, seven diagrams and setup instructions. Extract the ZIP and open the .ino file for your lesson." data-de="Sechs Programme, Teilelisten, sieben Schaltbilder und eine Anleitung. Entpacke die ZIP-Datei und öffne die .ino-Datei der gewünschten Lektion.">Sześć programów, listy części, siedem schematów i instrukcja. Rozpakuj ZIP i otwórz w Arduino IDE plik .ino z folderu wybranej lekcji.</p>
       </div>
       <a href="Podstawy-ESP32.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download ZIP" data-de="ZIP laden">Pobierz ZIP</span></a>
     </div>

@@ -83,7 +83,7 @@ for (const program of document.querySelectorAll('.program')) {
   program.querySelector('.actions').append(download);
   program.querySelector('.help').before(program.querySelector('.result'));
   program.querySelector('.help').append(program.querySelector('.fix'));
-  const needsDisplay = program.closest('#oled, #buzzer');
+  const needsDisplay = program.closest('#oled, #buzzer, #mute');
   program.querySelector(needsDisplay ? '.libraries:not(.oled-libs)' : '.oled-libs').remove();
   enableCopy(program.querySelector('.copy-url'), program.querySelector('.index-url'),
     program.querySelector('.setup .feedback'));
@@ -133,7 +133,8 @@ const kits = {
   przycisk: { ...basicKit, fm: 2, button: 1 },
   potencjometr: { ...basicKit, fm: 4, mm: 1, led: 1, r330: 1, pot: 1 },
   oled: { ...basicKit, fm: 5, mm: 2, pot: 1, oled: 1 },
-  buzzer: { ...basicKit, fm: 6, mm: 3, pot: 1, oled: 1, piezo: 1, r470: 1 }
+  buzzer: { ...basicKit, fm: 6, mm: 3, pot: 1, oled: 1, piezo: 1, r470: 1 },
+  mute: { ...basicKit, fm: 7, mm: 4, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1 }
 };
 const fullKit = {};
 for (const key of Object.keys(courseParts)) {
@@ -144,12 +145,14 @@ const kitNotes = {
   przycisk: ['Do zestawu z lekcji 1 dodaj przycisk. Odłóż diodę i rezystor do lekcji 3.', 'Add a button to the kit from lesson 1. Set the LED and resistor aside for lesson 3.', 'Ergänze den Taster. Lege LED und Widerstand aus Lektion 1 für Lektion 3 zur Seite.'],
   potencjometr: ['Wykorzystaj diodę i rezystor 330 Ω z lekcji 1. Dołóż potencjometr i przewody.', 'Reuse the LED and 330 Ω resistor from lesson 1. Add the potentiometer and jumpers.', 'Verwende LED und 330-Ω-Widerstand aus Lektion 1. Ergänze Poti und Kabel.'],
   oled: ['Z lekcji 3 zostaw potencjometr. Dołóż OLED z wlutowanymi pinami i przewody. Odłącz LED i rezystor.', 'Keep the potentiometer from lesson 3. Add an OLED with soldered header pins and jumpers. Remove the LED and resistor.', 'Behalte das Poti aus Lektion 3. Ergänze ein OLED mit eingelöteter Stiftleiste und Kabel. Entferne LED und Widerstand.'],
+  mute: ['Zostaw układ z lekcji 5. Dołóż przycisk chwilowy i po jednym przewodzie każdego typu.', 'Keep the circuit from lesson 5. Add a momentary button and one more jumper of each type.', 'Behalte die Schaltung aus Lektion 5. Ergänze einen Taster und je ein Kabel beider Typen.'],
   buzzer: ['Zostaw układ z lekcji 4. Dołóż pasywne piezo, rezystor 470 Ω i po jednym przewodzie każdego typu.', 'Keep the circuit from lesson 4. Add a passive piezo, a 470 Ω resistor and one more jumper of each type.', 'Behalte den Aufbau aus Lektion 4. Ergänze einen passiven Piezo-Summer, 470 Ω und je ein Kabel beider Typen.'],
-  all: ['Jeden zestaw na pięć lekcji wykonywanych po kolei. Liczby oznaczają pojedyncze elementy, nawet jeśli sklep sprzedaje je w paczkach.', 'One kit for all five lessons done in sequence. Quantities are individual pieces even when sold in packs.', 'Ein Satz für alle fünf Lektionen nacheinander. Die Zahlen sind Stückzahlen, auch wenn der Shop Sets anbietet.']
+  all: ['Jeden zestaw na sześć lekcji wykonywanych po kolei. Liczby oznaczają pojedyncze elementy, nawet jeśli sklep sprzedaje je w paczkach.', 'One kit for all six lessons done in sequence. Quantities are individual pieces even when sold in packs.', 'Ein Satz für alle sechs Lektionen nacheinander. Die Zahlen sind Stückzahlen, auch wenn der Shop Sets anbietet.']
 };
 const bridges = {
   potencjometr: ['Każdą nóżkę potencjometru włóż w rząd o innym numerze. Przewodem M–M połącz katodę diody z rzędem GND potencjometru.', 'Put each pin of the potentiometer in a different numbered row. Use the M–M jumper to connect the LED cathode to the GND row of the potentiometer.', 'Stecke die drei Pins des Potis in Reihen mit unterschiedlichen Nummern. Verbinde die LED-Kathode per Stift–Stift-Kabel mit der GND-Reihe des Potis.'],
   oled: ['Jednym przewodem M–M połącz GND ekranu z GND potencjometru, drugim VCC ekranu z 3V3 potencjometru.', 'Run one M–M jumper from OLED GND to potentiometer GND and one from OLED VCC to the 3V3 end of the potentiometer.', 'Verbinde per Stift–Stift-Kabel GND am OLED mit GND am Poti und über ein zweites Kabel VCC am OLED mit 3V3 am Poti.'],
+  mute: ['Przewodem M–M połącz J25 z rzędem GND. Przycisk wpinaj po przekątnej: nóżki w E23 i F25.', 'Use an M–M jumper from J25 to the GND row. Fit the button diagonally: legs in E23 and F25.', 'Verbinde J25 per Stift–Stift-Kabel mit der GND-Reihe. Stecke den Taster diagonal: Beine in E23 und F25.'],
   buzzer: ['Dwa przewody M–M zostają przy ekranie jak w lekcji 4. Trzecim połącz A17 z GND.', 'Keep both M–M jumpers on the OLED from lesson 4. Connect A17 to GND with the third jumper.', 'Behalte die beiden Stift–Stift-Kabel am OLED aus Lektion 4. Verbinde A17 über das dritte Kabel mit GND.'],
   all: ['Przewody M–M łączą rzędy na płytce stykowej. Nigdy nie łącz 3V3 bezpośrednio z GND.', 'Use M–M jumpers between breadboard rows. Never connect 3V3 directly to GND.', 'Stift–Stift-Kabel verbinden Reihen auf dem Steckbrett. Verbinde 3V3 nie direkt mit GND.']
 };

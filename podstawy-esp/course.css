@@ -50,6 +50,7 @@ h1 { font-size: clamp(40px, 4.2vw, 58px); letter-spacing: -.057em; line-height: 
 .pot    { --x: .6%; --y: 50% }
 .oled   { --x: 99.4%; --y: 50% }
 .buzzer { --x: .6%; --y: 99.5% }
+.mute   { background: url(assets/mute-cover.svg) no-repeat center / cover }
 .name { display: flex; align-items: center; gap: 11px; font-size: clamp(15px, 1.44vw, 19px); font-weight: 760; letter-spacing: -.03em; padding: 12px 8% }
 .name b { font: 700 15px var(--mono); color: #536a7d; letter-spacing: 0 }
 [aria-current] b { color: var(--lime) }
