@@ -54,8 +54,7 @@ unsigned long nextLook = 0;
 int level() {
   long sum = 0;
   for (int i = 0; i < 16; i++) sum += analogRead(PIN_POT);
-  int l = map(sum / 16, 0, 4095, 1, 3);
-  return l < 1 ? 1 : (l > 3 ? 3 : l);        // galka = poziom 1-3
+  return 1 + ((sum / 16) * 3L) / 4096L;     // trzy rowne zakresy / three equal ranges
 }
 
 int startWindow() {
