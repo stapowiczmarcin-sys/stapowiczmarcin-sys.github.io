@@ -83,7 +83,7 @@ for (const program of document.querySelectorAll('.program')) {
   program.querySelector('.actions').append(download);
   program.querySelector('.help').before(program.querySelector('.result'));
   program.querySelector('.help').append(program.querySelector('.fix'));
-  const needsDisplay = program.closest('#oled, #buzzer, #mute, #pilot, #gra');
+  const needsDisplay = program.closest('#oled, #buzzer, #mute, #pilot, #gra, #radar');
   program.querySelector(needsDisplay ? '.libraries:not(.oled-libs)' : '.oled-libs').remove();
   enableCopy(program.querySelector('.copy-url'), program.querySelector('.index-url'),
     program.querySelector('.setup .feedback'));
@@ -127,7 +127,10 @@ const courseParts = {
   piezo: ['esp-piezo', 'Pasywny buzzer piezo · Murata PKM13EPYH4000-A0', 'Passive piezo · Murata PKM13EPYH4000-A0', 'Passiver Piezo-Summer · Murata PKM13EPYH4000-A0'],
   r470: ['esp-r470', 'Rezystor 470 Ω · 0,25 W', '470 Ω resistor · ¼ W', 'Widerstand 470 Ω · 0,25 W'],
   ir: ['esp-tsop', 'Odbiornik podczerwieni TSOP38238 · 38 kHz', 'TSOP38238 infrared receiver · 38 kHz', 'TSOP38238 Infrarot-Empfänger · 38 kHz'],
-  cap100n: ['esp-cap-100n', 'Kondensator ceramiczny 100 nF', '100 nF ceramic capacitor', 'Keramikkondensator 100 nF']
+  cap100n: ['esp-cap-100n', 'Kondensator ceramiczny 100 nF', '100 nF ceramic capacitor', 'Keramikkondensator 100 nF'],
+  hcsr04: ['esp-hcsr04', 'Czujnik odległości HC-SR04 · ultradźwiękowy', 'HC-SR04 ultrasonic distance sensor', 'HC-SR04 Ultraschall-Abstandssensor'],
+  r2200: ['esp-r2200', 'Rezystor 2,2 kΩ · 0,25 W', '2.2 kΩ resistor · ¼ W', 'Widerstand 2,2 kΩ · 0,25 W'],
+  r3300: ['esp-r3300', 'Rezystor 3,3 kΩ · 0,25 W', '3.3 kΩ resistor · ¼ W', 'Widerstand 3,3 kΩ · 0,25 W']
 };
 const basicKit = {board: 1, cable: 1, breadboard: 1};
 const kits = {
@@ -138,7 +141,8 @@ const kits = {
   buzzer: { ...basicKit, fm: 6, mm: 3, pot: 1, oled: 1, piezo: 1, r470: 1 },
   mute: { ...basicKit, fm: 7, mm: 4, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1 },
   pilot: { ...basicKit, fm: 9, mm: 5, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1, ir: 1, cap100n: 1 },
-  gra: { ...basicKit, fm: 9, mm: 5, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1, ir: 1, cap100n: 1 }
+  gra: { ...basicKit, fm: 9, mm: 5, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1, ir: 1, cap100n: 1 },
+  radar: { ...basicKit, fm: 12, mm: 6, pot: 1, oled: 1, piezo: 1, r470: 1, button: 1, ir: 1, cap100n: 1, hcsr04: 1, r2200: 1, r3300: 1 }
 };
 const fullKit = {};
 for (const key of Object.keys(courseParts)) {
@@ -152,8 +156,9 @@ const kitNotes = {
   mute: ['Zostaw układ z lekcji 5. Dołóż przycisk chwilowy i po jednym przewodzie każdego typu.', 'Keep the circuit from lesson 5. Add a momentary button and one more jumper of each type.', 'Behalte die Schaltung aus Lektion 5. Ergänze einen Taster und je ein Kabel beider Typen.'],
   pilot: ['Zostaw układ z lekcji 6. Dołóż odbiornik TSOP38238, kondensator 100 nF i trzy przewody.', 'Keep the circuit from lesson 6. Add a TSOP38238 receiver, a 100 nF capacitor and three jumpers.', 'Behalte die Schaltung aus Lektion 6. Ergänze einen TSOP38238-Empfänger, einen 100-nF-Kondensator und drei Kabel.'],
   gra: ['Zostaw układ z lekcji 7 w całości. Nie dokładamy nic — zmienia się tylko program.', 'Keep the whole lesson 7 circuit. Add nothing — only the code changes.', 'Behalte die komplette Schaltung aus Lektion 7. Nichts dazustecken — nur der Code ändert sich.'],
+  radar: ['Zostaw układ z lekcji 7. Dołóż czujnik HC-SR04, rezystory 2,2 kΩ i 3,3 kΩ oraz przewody.', 'Keep the lesson 7 circuit. Add an HC-SR04 sensor, 2.2 kΩ and 3.3 kΩ resistors and jumpers.', 'Behalte die Schaltung aus Lektion 7. Ergänze einen HC-SR04-Sensor, Widerstände 2,2 kΩ und 3,3 kΩ und Kabel.'],
   buzzer: ['Zostaw układ z lekcji 4. Dołóż pasywne piezo, rezystor 470 Ω i po jednym przewodzie każdego typu.', 'Keep the circuit from lesson 4. Add a passive piezo, a 470 Ω resistor and one more jumper of each type.', 'Behalte den Aufbau aus Lektion 4. Ergänze einen passiven Piezo-Summer, 470 Ω und je ein Kabel beider Typen.'],
-  all: ['Jeden zestaw na osiem lekcji wykonywanych po kolei. Liczby oznaczają pojedyncze elementy, nawet jeśli sklep sprzedaje je w paczkach.', 'One kit for all eight lessons done in sequence. Quantities are individual pieces even when sold in packs.', 'Ein Satz für alle acht Lektionen nacheinander. Die Zahlen sind Stückzahlen, auch wenn der Shop Sets anbietet.']
+  all: ['Jeden zestaw na dziewięć lekcji wykonywanych po kolei. Liczby oznaczają pojedyncze elementy, nawet jeśli sklep sprzedaje je w paczkach.', 'One kit for all nine lessons done in sequence. Quantities are individual pieces even when sold in packs.', 'Ein Satz für alle neun Lektionen nacheinander. Die Zahlen sind Stückzahlen, auch wenn der Shop Sets anbietet.']
 };
 const bridges = {
   potencjometr: ['Każdą nóżkę potencjometru włóż w rząd o innym numerze. Przewodem M–M połącz katodę diody z rzędem GND potencjometru.', 'Put each pin of the potentiometer in a different numbered row. Use the M–M jumper to connect the LED cathode to the GND row of the potentiometer.', 'Stecke die drei Pins des Potis in Reihen mit unterschiedlichen Nummern. Verbinde die LED-Kathode per Stift–Stift-Kabel mit der GND-Reihe des Potis.'],
@@ -161,6 +166,7 @@ const bridges = {
   mute: ['Przewodem M–M połącz J25 z rzędem GND. Przycisk wpinaj po przekątnej: nóżki w E23 i F25.', 'Use an M–M jumper from J25 to the GND row. Fit the button diagonally: legs in E23 and F25.', 'Verbinde J25 per Stift–Stift-Kabel mit der GND-Reihe. Stecke den Taster diagonal: Beine in E23 und F25.'],
   pilot: ['Odbiornik wpinaj soczewką do siebie: OUT w J26, GND w J27, Vs w J28. Kondensator 100 nF wepnij między J27 a J28, tuż przy odbiorniku.', 'Fit the receiver with its lens facing you: OUT in J26, GND in J27, Vs in J28. Put the 100 nF capacitor between J27 and J28, right at the receiver.', 'Stecke den Empfänger mit der Linse zu dir: OUT in J26, GND in J27, Vs in J28. Den 100-nF-Kondensator zwischen J27 und J28, direkt am Empfänger.'],
   gra: ['Nic nie przepinaj: gra działa na układzie z lekcji 7. Poziom ustaw gałką, zanim klikniesz start.', 'Rewire nothing: the game runs on the lesson 7 circuit. Set the level with the knob before you click start.', 'Nichts umstecken: Das Spiel läuft auf der Schaltung aus Lektion 7. Stufe mit dem Knopf einstellen, bevor du Start klickst.'],
+  radar: ['ECHO daje 5 V, a GPIO ESP32 znosi maks. 3,3 V — dzielnik 2,2 kΩ / 3,3 kΩ to nie opcja, tylko obowiązek. Przewód do GPIO 19 podepnij za rezystorem 2,2 kΩ, tam jest ok. 3 V.', 'ECHO outputs 5 V while an ESP32 GPIO tolerates 3.3 V max — the 2.2 kΩ / 3.3 kΩ divider is not optional. Connect the GPIO 19 wire after the 2.2 kΩ resistor, where the signal is about 3 V.', 'ECHO liefert 5 V, ein ESP32-GPIO verträgt aber max. 3,3 V — der Teiler 2,2 kΩ / 3,3 kΩ ist Pflicht. Das Kabel an GPIO 19 kommt hinter den 2,2-kΩ-Widerstand, dort liegen ca. 3 V an.'],
   buzzer: ['Dwa przewody M–M zostają przy ekranie jak w lekcji 4. Trzecim połącz A17 z GND.', 'Keep both M–M jumpers on the OLED from lesson 4. Connect A17 to GND with the third jumper.', 'Behalte die beiden Stift–Stift-Kabel am OLED aus Lektion 4. Verbinde A17 über das dritte Kabel mit GND.'],
   all: ['Przewody M–M łączą rzędy na płytce stykowej. Nigdy nie łącz 3V3 bezpośrednio z GND.', 'Use M–M jumpers between breadboard rows. Never connect 3V3 directly to GND.', 'Stift–Stift-Kabel verbinden Reihen auf dem Steckbrett. Verbinde 3V3 nie direkt mit GND.']
 };

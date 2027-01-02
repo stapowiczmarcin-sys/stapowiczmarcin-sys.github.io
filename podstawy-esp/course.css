@@ -53,6 +53,7 @@ h1 { font-size: clamp(40px, 4.2vw, 58px); letter-spacing: -.057em; line-height: 
 .mute   { background: url(assets/mute-cover.svg) no-repeat center / cover }
 .pilot  { background: url(assets/pilot-cover.svg) no-repeat center / cover }
 .gra    { background: url(assets/gra-cover.svg) no-repeat center / cover }
+.radar  { background: url(assets/radar-cover.svg) no-repeat center / cover }
 .name { display: flex; align-items: center; gap: 11px; font-size: clamp(15px, 1.44vw, 19px); font-weight: 760; letter-spacing: -.03em; padding: 12px 8% }
 .name b { font: 700 15px var(--mono); color: #536a7d; letter-spacing: 0 }
 [aria-current] b { color: var(--lime) }

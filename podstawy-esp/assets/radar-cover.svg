@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 627 418" width="1254" height="836">
+<rect width="627" height="418" fill="#0b6e4f"/>
+<ellipse cx="313" cy="372" rx="190" ry="22" fill="#095a40"/>
+<rect x="64" y="104" width="310" height="190" rx="16" fill="#17507e"/>
+<text x="219" y="146" font-size="25" fill="#ffffff" text-anchor="middle" font-family="monospace">HC-SR04</text>
+<circle cx="150" cy="216" r="52" fill="#d7e1e8"/>
+<circle cx="150" cy="216" r="33" fill="#7e97a8"/>
+<circle cx="288" cy="216" r="52" fill="#d7e1e8"/>
+<circle cx="288" cy="216" r="33" fill="#7e97a8"/>
+<path d="M392 168 A60 60 0 0 1 392 264" stroke="#c7faff" stroke-width="7" fill="none"/>
+<path d="M414 150 A92 92 0 0 1 414 282" stroke="#c7faff" stroke-width="7" fill="none" opacity=".65"/>
+<circle cx="508" cy="216" r="56" fill="#d99a4e" stroke="#8a5a1d" stroke-width="5"/>
+<circle cx="488" cy="198" r="8" fill="#5b3a12"/>
+<circle cx="522" cy="192" r="7" fill="#5b3a12"/>
+<circle cx="508" cy="226" r="8" fill="#5b3a12"/>
+<circle cx="530" cy="234" r="6" fill="#5b3a12"/>
+<circle cx="486" cy="232" r="6" fill="#5b3a12"/>
+<text x="219" y="352" font-size="30" fill="#c7faff" text-anchor="middle" font-family="monospace">12 cm</text>
+</svg>
