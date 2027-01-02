@@ -170,7 +170,7 @@ const bridges = {
   buzzer: ['Dwa przewody M–M zostają przy ekranie jak w lekcji 4. Trzecim połącz A17 z GND.', 'Keep both M–M jumpers on the OLED from lesson 4. Connect A17 to GND with the third jumper.', 'Behalte die beiden Stift–Stift-Kabel am OLED aus Lektion 4. Verbinde A17 über das dritte Kabel mit GND.'],
   all: ['Przewody M–M łączą rzędy na płytce stykowej. Nigdy nie łącz 3V3 bezpośrednio z GND.', 'Use M–M jumpers between breadboard rows. Never connect 3V3 directly to GND.', 'Stift–Stift-Kabel verbinden Reihen auf dem Steckbrett. Verbinde 3V3 nie direkt mit GND.']
 };
-const photos = { board: 'esp32-wroom-usbc.png', fm: 'dupont.webp', mm: 'dupont.webp', oled: 'oled12864.webp' };
+const photos = { board: 'esp32-wroom-usbc.png', fm: 'dupont.webp', mm: 'dupont.webp', oled: 'oled12864.webp', hcsr04: 'hcsr04.jpg' };
 
 function renderMaterials(article, lang) {
   const panel = article.querySelector('.materials');
